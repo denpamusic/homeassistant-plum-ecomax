@@ -19,15 +19,20 @@ Confirmed working controller models and tested firmware versions (support may va
 | Model | Tested Firmware |
 |---|---|
 | `ecoMAX 350P2-ZF` | `1.13.5.Z1` |
-| `ecoMAX 810P-L TOUCH` | `4.40.18.N0` |
+| `ecoMAX 810P-L TOUCH` | `4.40.9.N0`, `4.40.18.N0`, `56.40.28.N0` |
 | `ecoMAX 850i` | `109.10.129.P1` |
 | `ecoMAX 850P2-C` | `6.10.32.K1`, `6.10.36.K1` |
-| `ecoMAX 860D3-HB` | `3.34.45.K1` |
+| `ecoMAX 860D3-HB` | `3.34.45.K1`, `4.34.46.K1` |
+| `ecoMAX 860P2-N TOUCH` | `18.21.85.P1` |
+| `ecoMAX 860P3-O` | `14.33.88.P1`, `16.33.91.P1` |
+| `ecoMAX 860P4-KT` | `9.41.15.K1` |
 | `ecoMAX 860P4-NM TOUCH` | — |
-| `ecoMAX 860P6-O` | — |
-| `ecoMAX 920P1-K` | `18.11.58.K1` |
+| `ecoMAX 860P6-O` | `17.62.98.P1` |
+| `ecoMAX 920P1-K` | `18.11.58.K1`, `19.11.62.K1` |
 | `ecoMAX 920P1-O` | `12.11.71.P1` |
+| `ecoMAX 960D` | `3.11.13.C1` |
 | `ecoMAXX 800R3` | `3.40.24.E1` |
+| `TIS TRONIC 496P` | `10.11.40.T1` |
 
 ---
 
