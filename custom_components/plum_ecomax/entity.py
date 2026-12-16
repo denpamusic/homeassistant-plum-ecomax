@@ -21,7 +21,7 @@ from pyplumio.devices import Device
 from pyplumio.devices.mixer import Mixer
 from pyplumio.devices.thermostat import Thermostat
 from pyplumio.filters import Filter, on_change, throttle
-from pyplumio.helpers.event_manager import EventCallback, UnsubscribeFunc
+from pyplumio.helpers.event_manager import EventCallback, UnsubscribeCallback
 from pyplumio.structures.sensor_data import ConnectedModules
 
 from custom_components.plum_ecomax import PlumEcomaxConfigEntry
@@ -469,9 +469,9 @@ def _subscribe_entity_registration(
     entity: EcomaxEntity,
     event_keys: Iterable[str],
     async_add_entities: AddEntitiesCallback,
-) -> UnsubscribeFunc:
+) -> UnsubscribeCallback:
     """Subscribe a deferred entity to be registered on first key arrival."""
-    unsubscribes: list[UnsubscribeFunc] = []
+    unsubscribes: list[UnsubscribeCallback] = []
 
     @callback
     def _unsubscribe_all() -> None:
