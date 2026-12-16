@@ -16,7 +16,6 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import (
-    PERCENTAGE,
     STATE_IDLE,
     STATE_OFF,
     STATE_PAUSED,
@@ -24,6 +23,7 @@ from homeassistant.const import (
     Platform,
     UnitOfMass,
     UnitOfPower,
+    UnitOfRatio,
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant, callback
@@ -171,7 +171,7 @@ SENSOR_TYPES: tuple[EcomaxSensorEntityDescription, ...] = (
             deadband(x, tolerance=DEFAULT_TOLERANCE), seconds=UPDATE_INTERVAL
         ),
         module=ModuleType.ECOLAMBDA,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
         translation_key="oxygen_level",
@@ -192,7 +192,7 @@ SENSOR_TYPES: tuple[EcomaxSensorEntityDescription, ...] = (
     ),
     EcomaxSensorEntityDescription(
         key="fuel_level",
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         product_types={ProductType.ECOMAX_P},
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
@@ -215,7 +215,7 @@ SENSOR_TYPES: tuple[EcomaxSensorEntityDescription, ...] = (
         filter_fn=lambda x: throttle(
             deadband(x, tolerance=DEFAULT_TOLERANCE), seconds=UPDATE_INTERVAL
         ),
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         product_types={ProductType.ECOMAX_P},
         state_class=SensorStateClass.MEASUREMENT,
         translation_key="boiler_load",
@@ -226,7 +226,7 @@ SENSOR_TYPES: tuple[EcomaxSensorEntityDescription, ...] = (
         filter_fn=lambda x: throttle(
             deadband(x, tolerance=DEFAULT_TOLERANCE), seconds=UPDATE_INTERVAL
         ),
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         product_types={ProductType.ECOMAX_P},
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
@@ -238,7 +238,7 @@ SENSOR_TYPES: tuple[EcomaxSensorEntityDescription, ...] = (
         filter_fn=lambda x: throttle(
             deadband(x, tolerance=DEFAULT_TOLERANCE), seconds=UPDATE_INTERVAL
         ),
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         product_types={ProductType.ECOMAX_P},
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,

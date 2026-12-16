@@ -19,9 +19,9 @@ from homeassistant.const import (
     ATTR_ENTITY_ID,
     ATTR_FRIENDLY_NAME,
     ATTR_UNIT_OF_MEASUREMENT,
-    PERCENTAGE,
     Platform,
     UnitOfMass,
+    UnitOfRatio,
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant, State
@@ -308,7 +308,7 @@ async def test_fuzzy_logic_minimum_power_number(
     assert isinstance(state, State)
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fuzzy logic minimum power"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_MIN] == 0
     assert state.attributes[ATTR_MAX] == 1
     assert state.attributes[ATTR_STEP] == 1
@@ -362,7 +362,7 @@ async def test_fuzzy_logic_maximum_power_number(
     assert isinstance(state, State)
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fuzzy logic maximum power"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_MIN] == 0
     assert state.attributes[ATTR_MAX] == 1
     assert state.attributes[ATTR_STEP] == 1

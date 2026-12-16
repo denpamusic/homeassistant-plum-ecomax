@@ -14,10 +14,10 @@ from homeassistant.const import (
     ATTR_FRIENDLY_NAME,
     ATTR_UNIT_OF_MEASUREMENT,
     EVENT_HOMEASSISTANT_START,
-    PERCENTAGE,
     Platform,
     UnitOfMass,
     UnitOfPower,
+    UnitOfRatio,
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant, State
@@ -453,7 +453,7 @@ async def test_oxygen_level_sensor(
     assert isinstance(state, State)
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Oxygen level"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
 
     # Dispatch new value.
@@ -525,7 +525,7 @@ async def test_fuel_level_sensor(
     assert isinstance(state, State)
     assert state.state == "0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fuel level"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
 
     # Dispatch new value.
@@ -587,7 +587,7 @@ async def test_boiler_load_sensor(
     assert isinstance(state, State)
     assert state.state == "0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Boiler load"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
 
     # Dispatch new value.
@@ -619,7 +619,7 @@ async def test_fan_power_sensor(
     assert isinstance(state, State)
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fan power"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
 
     # Dispatch new value.
@@ -651,7 +651,7 @@ async def test_flame_intensity_sensor(
     assert isinstance(state, State)
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Flame intensity"
-    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == PERCENTAGE
+    assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
 
     # Dispatch new value.
@@ -1147,7 +1147,7 @@ async def test_total_fuel_burned_sensor(
             "mixer_1",
             "sensor.ecomax_mixer_2_test_custom_sensor",
             "ecoMAX Mixer 2 Test custom sensor",
-            PERCENTAGE,
+            UnitOfRatio.PERCENTAGE,
             None,
             SensorStateClass.TOTAL_INCREASING,
         ),

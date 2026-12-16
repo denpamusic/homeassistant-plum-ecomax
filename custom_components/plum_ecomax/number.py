@@ -13,7 +13,7 @@ from homeassistant.components.number import (
     NumberEntityDescription,
     NumberMode,
 )
-from homeassistant.const import PERCENTAGE, Platform, UnitOfTemperature
+from homeassistant.const import Platform, UnitOfRatio, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pyplumio.const import ProductType
@@ -80,14 +80,14 @@ NUMBER_TYPES: tuple[EcomaxNumberEntityDescription, ...] = (
     EcomaxNumberEntityDescription(
         key="min_fuzzy_logic_power",
         native_step=1,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         product_types={ProductType.ECOMAX_P},
         translation_key="fuzzy_logic_min_power",
     ),
     EcomaxNumberEntityDescription(
         key="max_fuzzy_logic_power",
         native_step=1,
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         product_types={ProductType.ECOMAX_P},
         translation_key="fuzzy_logic_max_power",
     ),
