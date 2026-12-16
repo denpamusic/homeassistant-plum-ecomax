@@ -951,7 +951,7 @@ async def test_add_entity_with_missing_number(
 
     # Expect error on adding the entity if selected number is missing.
     with (
-        patch("pyplumio.devices.ecomax.EcoMAX.data", ecomax_data),
+        patch.object(connection.device, "get_nowait", return_value=None),
         pytest.raises(HomeAssistantError) as exc_info,
     ):
         await hass.config_entries.options.async_configure(
