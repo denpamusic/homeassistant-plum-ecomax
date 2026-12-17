@@ -238,6 +238,14 @@ sequence:
       entity_id: sensor.ecomax_total_fuel_burned
 ```
 
+### Assist & LLM Boiler Summary Tool
+
+When using an LLM-backed conversation agent with Home Assistant's **Assist** API enabled, the integration automatically registers a read-only `plum_ecomax__get_boiler_summary` tool whenever at least one enabled entity from a controller is exposed under **Settings → Voice assistants → Expose**.
+
+- **Single-call status snapshot:** Returns operating state, active alert count, heating/DHW/flue/outside temperatures, fuel status, and boiler output in one zero-argument call instead of querying individual entities.
+- **Model-friendly keys:** Field names use plain boiler terminology and explicit unit suffixes (`_c`, `_pct`, `_kg_h`, `_kw`) so smaller local models interpret readings reliably.
+- **Multi-boiler & offline aware:** Unexposed controllers are excluded. A single exposed controller returns a flat JSON object (`{"name": ..., "connected": true, ...}`); multiple exposed controllers return `{"boilers": [...]}`. Disconnected controllers report `{"name": "<entry title>", "connected": false}`.
+
 ---
 
 ## 6. Reference Catalog
@@ -379,6 +387,31 @@ Exposed as **Mixer N** on <kbd>p</kbd> controllers and **Circuit N** on <kbd>i</
 | `plum_ecomax.set_schedule` | `device_id` (controller) | `device_id` (required), `type` (`heating`, `water_heater`, `circulation_pump`, `boiler_work`), `weekdays` (list of `monday`–`sunday`), `preset` (`day`, `night`), `start` (`HH:MM:SS`, default `00:00:00`), `end` (`HH:MM:SS`, default `00:00:00`) | None |
 | `plum_ecomax.calibrate_meter` | Entity target (`device_class: plum_ecomax__meter`) | `value` (required, positive float) | None |
 | `plum_ecomax.reset_meter` | Entity target (`device_class: plum_ecomax__meter`) | None | None |
+
+</details>
+
+<details>
+<summary><b>Assist LLM tool schema</b> (<code>plum_ecomax__get_boiler_summary</code>)</summary>
+
+Registered on Home Assistant's `Assist` LLM API (`read_only`, no input arguments) when at least one enabled entity of a loaded config entry is exposed to Assist. Returns a single summary object when one controller is exposed, or `{"boilers": [...]}` when two or more controllers are exposed.
+
+| Response Key | Source Key | Type / Precision | Included When |
+|---|---|---|---|
+| `name` | Config entry title | `str` | Always |
+| `connected` | `connected` | `bool` | Always |
+| `state` | `state` | `str` (same states as `State` sensor) | `connected` is `true` |
+| `active_alerts` | `pending_alerts` | `int` (defaults to `0`) | `connected` is `true` |
+| `current_temperature_c` | `heating_temp` | `float` (`0.1 °C`) | `connected` and reported |
+| `target_temperature_c` | `heating_target` | `float` (`0.1 °C`) | `connected` and reported |
+| `flue_gas_temperature_c` | `exhaust_temp` | `float` (`0.1 °C`) | `connected` and reported |
+| `outside_temperature_c` | `outside_temp` | `float` (`0.1 °C`) | `connected` and reported |
+| `water_heater_temperature_c` | `water_heater_temp` | `float` (`0.1 °C`) | `connected` and reported |
+| `water_heater_target_temperature_c` | `water_heater_target` | `float` (`0.1 °C`) | `connected` and reported |
+| `fuel_level_pct` | `fuel_level` | `int` (`1 %`) | `connected` and reported |
+| `fuel_consumption_kg_h` | `fuel_consumption` | `float` (`0.01 kg/h`) | `connected` and reported |
+| `boiler_power_kw` | `boiler_power` | `float` (`0.01 kW`) | `connected` and reported |
+| `boiler_load_pct` | `boiler_load` | `int` (`1 %`) | `connected` and reported |
+| `fan_power_pct` | `fan_power` | `float` (`0.1 %`) | `connected` and reported |
 
 </details>
 
