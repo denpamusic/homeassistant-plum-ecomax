@@ -18,7 +18,7 @@ dev = [
     "arid>=2.2.4",
     "codespell==2.4.3",
     "complexipy>=8.0.1",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "packaging>=24.2",
     "prek==0.6.1",
     "pytest-cov>=7.1.0",
