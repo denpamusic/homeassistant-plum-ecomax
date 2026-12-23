@@ -216,6 +216,7 @@
         "state": {
           "alert": "Alarm",
           "burning_off": "Wygaszanie",
+          "cleaning": "Cleaning",
           "heating": "Praca",
           "idle": "Postój",
           "kindling": "Rozpalanie",

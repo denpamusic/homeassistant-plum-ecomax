@@ -216,6 +216,7 @@
         "state": {
           "alert": "Alert",
           "burning_off": "Burning Off",
+          "cleaning": "Cleaning",
           "heating": "Heating",
           "idle": "Idle",
           "kindling": "Kindling",

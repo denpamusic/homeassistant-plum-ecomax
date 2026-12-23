@@ -216,6 +216,7 @@
         "state": {
           "alert": "Alerte",
           "burning_off": "Brulage",
+          "cleaning": "Nettoyage",
           "heating": "Chauffe",
           "idle": "Inactif",
           "kindling": "Allumage",

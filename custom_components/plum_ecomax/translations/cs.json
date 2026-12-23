@@ -216,6 +216,7 @@
         "state": {
           "alert": "Upozornění",
           "burning_off": "Spalování",
+          "cleaning": "Čištění",
           "heating": "Práce",
           "idle": "Nečinný",
           "kindling": "Roztápění",
