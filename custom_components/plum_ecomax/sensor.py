@@ -66,6 +66,7 @@ STATE_KINDLING: Final = "kindling"
 STATE_HEATING: Final = "heating"
 STATE_BURNING_OFF: Final = "burning_off"
 STATE_ALERT: Final = "alert"
+STATE_CLEANING: Final = "cleaning"
 STATE_UNKNOWN: Final = "unknown"
 
 EM_TO_HA_STATE: dict[DeviceState, str] = {
@@ -78,6 +79,7 @@ EM_TO_HA_STATE: dict[DeviceState, str] = {
     DeviceState.STANDBY: STATE_STANDBY,
     DeviceState.BURNING_OFF: STATE_BURNING_OFF,
     DeviceState.ALERT: STATE_ALERT,
+    DeviceState.CLEANING: STATE_CLEANING,
 }
 
 DEVICE_CLASS_METER: Final = "plum_ecomax__meter"

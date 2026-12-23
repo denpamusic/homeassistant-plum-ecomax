@@ -216,6 +216,7 @@
         "state": {
           "alert": "Тривога",
           "burning_off": "Очищення",
+          "cleaning": "Очищення",
           "heating": "Нагрів",
           "idle": "Застій",
           "kindling": "Розпалювання",

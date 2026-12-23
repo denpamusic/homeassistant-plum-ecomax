@@ -125,7 +125,8 @@
           "off": "mdi:power-off",
           "paused": "mdi:smoke",
           "stabilization": "mdi:weather-windy",
-          "standby": "mdi:power-standby"
+          "standby": "mdi:power-standby",
+          "cleaning": "mdi:broom"
         }
       },
       "fan_power": {
