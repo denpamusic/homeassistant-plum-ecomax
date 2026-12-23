@@ -1,7 +1,7 @@
 """Fixtures for the test suite."""
 
 import asyncio
-from collections.abc import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator
 import json
 from typing import Any, Final, cast
 from unittest.mock import AsyncMock, Mock, patch
@@ -178,7 +178,7 @@ class MutableEcoMAX(EcoMAX):
 
 
 @pytest.fixture(name="ecomax_base")
-def fixture_ecomax_base() -> Generator[EcoMAX]:
+async def fixture_ecomax_base() -> AsyncGenerator[EcoMAX]:
     """Return base ecoMAX device with no data."""
     event = AsyncMock(spec=asyncio.Event)
     event.is_set = Mock(return_value=True)
@@ -199,7 +199,10 @@ def fixture_ecomax_base() -> Generator[EcoMAX]:
             create=True,
         ),
     ):
-        yield ecomax
+        try:
+            yield ecomax
+        finally:
+            await ecomax.shutdown()
 
 
 @pytest.fixture(name="ecomax_common")
