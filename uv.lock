@@ -1345,7 +1345,7 @@ wheels = [
 
 [[package]]
 name = "homeassistant-plum-ecomax"
-version = "0.5.1b2"
+version = "0.5.1b3"
 source = { virtual = "." }
 dependencies = [
     { name = "homeassistant" },
