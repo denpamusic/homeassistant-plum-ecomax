@@ -56,7 +56,7 @@ SERVICE_SET_PARAMETER_SCHEMA = probatio.Schema(
         probatio.Required(ATTR_DEVICE_ID): str,
         probatio.Required(ATTR_NAME): cv.string,
         probatio.Required(ATTR_VALUE): probatio.Any(
-            cv.positive_float, STATE_ON, STATE_OFF
+            probatio.Coerce(float), STATE_ON, STATE_OFF
         ),
     }
 )
