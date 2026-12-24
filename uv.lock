@@ -1369,7 +1369,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.11.0" },
-    { name = "pyplumio", specifier = "==0.7.13" },
+    { name = "pyplumio", specifier = "==0.7.14" },
 ]
 
 [package.metadata.requires-dev]
@@ -2379,14 +2379,14 @@ wheels = [
 
 [[package]]
 name = "pyplumio"
-version = "0.7.13"
+version = "0.7.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "serialx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ab/75/92883c7312e51a66c893c8671f0d169f21aa18d9f794bff7bed9acf3dbaa/pyplumio-0.7.13.tar.gz", hash = "sha256:9e1c743abc7a1569d85bfb6e8ae25274596ec5a3339b35dede43e0804db13326", size = 177879, upload-time = "2026-12-23T08:56:44.898Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/1a/77df1c8cd57b2f0d02f204ee2128fb9a9a46dab03ff63c358855a619e239/pyplumio-0.7.14.tar.gz", hash = "sha256:484e2117f3382adf69ef3142a6d41bc9d9196a5a9209254a4a19996e6e00f63a", size = 178198, upload-time = "2026-12-24T12:01:23.581Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d7/18/07f31f1e04c6598c88fb2126d1281f2572754cd979e33d01b119497ca9d5/pyplumio-0.7.13-py3-none-any.whl", hash = "sha256:31b220602bbdb9b90f7812c43c8ad2243392b5342707007ae740ae228f33e3ab", size = 101014, upload-time = "2026-12-23T08:56:43.718Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/17/df9a3954d0f14d2cb4f66270a3c2c73c08f68643eb6d417891d79432af83/pyplumio-0.7.14-py3-none-any.whl", hash = "sha256:cdb0634e818166149cdad280b48dbd17aa4b28168a6d48bfdf97da6724cc45af", size = 100931, upload-time = "2026-12-24T12:01:22.564Z" },
 ]
 
 [[package]]
