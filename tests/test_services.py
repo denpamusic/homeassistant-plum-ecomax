@@ -420,6 +420,22 @@ async def test_set_parameter_service(
 
     mock_set_nowait.assert_called_once_with(0.0, retries=0, timeout=15)
 
+    # Test setting a parameter to a negative value.
+    with patch("pyplumio.parameters.Parameter.set_nowait") as mock_set_nowait:
+        await hass.services.async_call(
+            DOMAIN,
+            SERVICE_SET_PARAMETER,
+            {
+                ATTR_DEVICE_ID: device_entries[0].id,
+                ATTR_NAME: "heating_target_temp",
+                ATTR_VALUE: -5,
+            },
+            blocking=True,
+        )
+        await hass.async_block_till_done()
+
+    mock_set_nowait.assert_called_once_with(-5.0, retries=0, timeout=15)
+
     # Test setting a parameter to an invalid value.
     with (
         pytest.raises(ServiceValidationError) as exc_info,
