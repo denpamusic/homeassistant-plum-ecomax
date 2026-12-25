@@ -79,11 +79,11 @@ async def test_async_extract_connection_from_device_entry(
     """Test extracting connection instance from device entry."""
     await setup_config_entry()
     mock_device_entry = Mock(spec=dr.DeviceEntry, autospec=True)
-    mock_device_entry.configure_mock(config_entries={config_entry.entry_id})
+    mock_device_entry.configure_mock(config_entry_id=config_entry.entry_id)
     async_extract_connection_from_device_entry(hass, mock_device_entry)
 
     # Test without valid connection instance.
-    mock_device_entry.configure_mock(config_entries={})
+    mock_device_entry.configure_mock(config_entry_id="another_entry_id")
     with pytest.raises(ValueError, match="No connection instance found"):
         async_extract_connection_from_device_entry(hass, mock_device_entry)
 
@@ -115,7 +115,7 @@ async def test_async_get_device_from_entry(
     await setup_config_entry()
     mock_device_entry = Mock(spec=dr.DeviceEntry, autospec=True)
     mock_device_entry.configure_mock(
-        config_entries={config_entry.entry_id},
+        config_entry_id=config_entry.entry_id,
         identifiers={("not_domain", "TEST"), (DOMAIN, "TEST")},
     )
     device = async_get_device_from_entry(hass, mock_device_entry)
@@ -123,7 +123,7 @@ async def test_async_get_device_from_entry(
 
     # Test without our domain in identifiers.
     mock_device_entry.configure_mock(
-        config_entries={config_entry.entry_id}, identifiers={("not_domain", "TEST")}
+        config_entry_id=config_entry.entry_id, identifiers={("not_domain", "TEST")}
     )
     with pytest.raises(ValueError, match="Invalid Plum ecoMAX device entry"):
         async_get_device_from_entry(hass, mock_device_entry)

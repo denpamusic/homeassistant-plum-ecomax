@@ -102,7 +102,7 @@ def async_extract_connection_from_device_entry(
     """Extract connection instance from device entry."""
     entry: PlumEcomaxConfigEntry
     for entry in hass.config_entries.async_loaded_entries(DOMAIN):
-        if entry.entry_id in device_entry.config_entries:
+        if entry.entry_id == device_entry.config_entry_id:
             return entry.runtime_data.connection
 
     raise ValueError(f"No connection instance found for device id: {device_entry.id}")
