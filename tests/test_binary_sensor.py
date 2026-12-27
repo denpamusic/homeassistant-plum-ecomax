@@ -180,15 +180,15 @@ async def test_connection_status_binary_sensor(
     # Get initial value.
     state = hass.states.get(connection_status_entity_id)
     assert isinstance(state, State)
-    assert state.state == STATE_OFF
+    assert state.state == STATE_ON
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Connection status"
     assert state.attributes[ATTR_DEVICE_CLASS] == BinarySensorDeviceClass.CONNECTIVITY
 
     # Dispatch new value.
-    await dispatch_value(connection.device, ATTR_CONNECTED, True)
+    await dispatch_value(connection.device, ATTR_CONNECTED, False)
     state = hass.states.get(connection_status_entity_id)
     assert isinstance(state, State)
-    assert state.state == STATE_ON
+    assert state.state == STATE_OFF
 
 
 @pytest.mark.usefixtures("ecomax_p")

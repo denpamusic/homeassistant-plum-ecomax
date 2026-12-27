@@ -230,7 +230,10 @@ class EcomaxEntity(Entity):
         if self.entity_description.always_available:
             return True
 
-        return self.connection.connected.is_set() and self._attr_available
+        return (
+            bool(self.connection.device.get_nowait(ATTR_CONNECTED, False))
+            and self._attr_available
+        )
 
     @cached_property
     @override

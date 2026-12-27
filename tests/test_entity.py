@@ -138,10 +138,9 @@ async def test_base_entity(
         await entity.async_update("test")
 
     # Test availability.
-    mock_connection.connected = Mock(spec=asyncio.Event)
-    mock_connection.connected.is_set.return_value = True
+    await ecomax_p.dispatch(ATTR_CONNECTED, True)
     assert entity.available
-    mock_connection.connected.is_set.return_value = False
+    await ecomax_p.dispatch(ATTR_CONNECTED, False)
     assert not entity.available
     entity.entity_description = EcomaxEntityDescription(  # type: ignore[unreachable]
         key="heating_temp",
@@ -1460,16 +1459,9 @@ async def test_entities_availability_on_disconnect(
     setup_config_entry,
 ) -> None:
     """Test physical and sub-device entities update availability on disconnect."""
-    connected_event = asyncio.Event()
-    connected_event.set()
     with (
         patch("custom_components.plum_ecomax.connection.EcomaxConnection.async_setup"),
         patch("custom_components.plum_ecomax.async_migrate_entry", return_value=True),
-        patch(
-            "custom_components.plum_ecomax.connection.EcomaxConnection.connected",
-            connected_event,
-            create=True,
-        ),
     ):
         await setup_config_entry()
 
@@ -1480,7 +1472,7 @@ async def test_entities_availability_on_disconnect(
         for entity_id, expected_state in (
             (heating_temp_entity_id, "0.0"),
             (mixer_temp_entity_id, "0.0"),
-            (connection_status_entity_id, "off"),
+            (connection_status_entity_id, "on"),
         ):
             state = hass.states.get(entity_id)
             assert isinstance(state, State)

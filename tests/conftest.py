@@ -183,7 +183,9 @@ async def fixture_ecomax_base() -> AsyncGenerator[EcoMAX]:
     event = AsyncMock(spec=asyncio.Event)
     event.is_set = Mock(return_value=True)
     ecomax = MutableEcoMAX(write_queue=Mock(), network_info=NetworkInfo())
+
     with (
+        patch.object(EcoMAX, "_setup", AsyncMock()),
         patch(
             "custom_components.plum_ecomax.connection.EcomaxConnection.connected",
             event,
@@ -214,12 +216,12 @@ async def fixture_ecomax_common(ecomax_base: EcoMAX) -> EcoMAX:
             "heating_pump": False,
             "circulation_pump": False,
             "pending_alerts": False,
-            "connected": False,
             "heating_temp": 0.0,
             "outside_temp": 0.0,
             "heating_target": 0,
             "state": DeviceState.OFF,
             "password": "0000",
+            "connected": True,
             "summer_mode": EcomaxNumber(
                 device=ecomax_base,
                 values=ParameterValues(value=0, min_value=0, max_value=2),
