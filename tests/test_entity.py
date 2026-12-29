@@ -105,7 +105,7 @@ async def test_base_entity(
 
     # Test device info property.
     assert entity.device_info == DeviceInfo(
-        configuration_url="http://localhost",
+        configuration_url=mock_connection.configuration_url,
         identifiers={(DOMAIN, mock_connection.uid)},
         manufacturer=MANUFACTURER,
         model=mock_connection.model,

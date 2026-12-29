@@ -140,11 +140,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PlumEcomaxConfigEntry) -
     device_registry = dr.async_get(hass)
     device_registry.async_get_or_create(
         config_entry_id=entry.entry_id,
-        configuration_url=(
-            f"http://{entry.data[CONF_HOST]}"
-            if connection_type == CONNECTION_TYPE_TCP
-            else None
-        ),
+        configuration_url=connection.configuration_url,
         identifiers={(DOMAIN, connection.uid)},
         manufacturer=MANUFACTURER,
         model=connection.model,

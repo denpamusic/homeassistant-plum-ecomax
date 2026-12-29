@@ -32,12 +32,9 @@ from .const import (
     ATTR_MIXERS,
     ATTR_REGDATA,
     ATTR_THERMOSTATS,
-    CONF_CONNECTION_TYPE,
-    CONF_HOST,
     CONF_SOURCE_DEVICE,
     CONF_STEP,
     CONF_UPDATE_INTERVAL,
-    CONNECTION_TYPE_TCP,
     DOMAIN,
     LOGICAL_DEVICES,
     MANUFACTURER,
@@ -246,12 +243,7 @@ class EcomaxEntity(Entity):
     def device_info(self) -> DeviceInfo:
         """Return the device info."""
         return DeviceInfo(
-            configuration_url=(
-                f"http://{self.connection.entry.data[CONF_HOST]}"
-                if self.connection.entry.data[CONF_CONNECTION_TYPE]
-                == CONNECTION_TYPE_TCP
-                else None
-            ),
+            configuration_url=self.connection.configuration_url,
             identifiers={(DOMAIN, self.connection.uid)},
             manufacturer=MANUFACTURER,
             model=self.connection.model,

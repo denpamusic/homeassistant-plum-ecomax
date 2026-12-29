@@ -29,6 +29,7 @@ from .const import (
     ATTR_THERMOSTATS,
     ATTR_WATER_HEATER,
     CONF_BAUDRATE,
+    CONF_CONNECTION_TYPE,
     CONF_DEVICE,
     CONF_HOST,
     CONF_MODEL,
@@ -40,6 +41,7 @@ from .const import (
     CONF_UID,
     CONNECTION_TYPE_TCP,
     DEFAULT_BAUDRATE,
+    DEFAULT_CONNECTION_TYPE,
     DEFAULT_PORT,
     DOMAIN,
     DeviceType,
@@ -211,3 +213,13 @@ class EcomaxConnection:
     def name(self) -> str:
         """Return the connection name."""
         return self.entry.title
+
+    @cached_property
+    def configuration_url(self) -> str | None:
+        """Return the configuration URL."""
+        return (
+            f"http://{self.entry.data[CONF_HOST]}"
+            if self.entry.data.get(CONF_CONNECTION_TYPE, DEFAULT_CONNECTION_TYPE)
+            == CONNECTION_TYPE_TCP
+            else None
+        )
