@@ -28,7 +28,6 @@ from pyplumio.parameters.mixer import (
 )
 from pyplumio.parameters.thermostat import ThermostatNumber, ThermostatNumberDescription
 from pyplumio.structures.ecomax_parameters import ATTR_ECOMAX_CONTROL
-from pyplumio.structures.network_info import NetworkInfo
 from pyplumio.structures.product_info import ProductInfo
 from pyplumio.structures.sensor_data import ConnectedModules
 import pytest
@@ -182,7 +181,7 @@ async def fixture_ecomax_base() -> AsyncGenerator[EcoMAX]:
     """Return base ecoMAX device with no data."""
     event = AsyncMock(spec=asyncio.Event)
     event.is_set = Mock(return_value=True)
-    ecomax = MutableEcoMAX(write_queue=Mock(), network_info=NetworkInfo())
+    ecomax = MutableEcoMAX(write_queue=Mock())
 
     with (
         patch.object(EcoMAX, "_setup", AsyncMock()),
