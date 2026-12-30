@@ -7,9 +7,11 @@ DOMAIN = "plum_ecomax"
 MANUFACTURER: Final = "Plum Sp. z o.o."
 
 # Generic attributes.
+ATTR_CODE: Final = "code"
 ATTR_ENTITIES: Final = "entities"
 ATTR_FROM: Final = "from"
 ATTR_MIXERS: Final = "mixers"
+ATTR_MODE: Final = "mode"
 ATTR_MODULES: Final = "modules"
 ATTR_PASSWORD: Final = "password"
 ATTR_PRODUCT: Final = "product"

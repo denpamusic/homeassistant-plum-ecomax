@@ -14,15 +14,11 @@ from homeassistant.components.climate import (
     ClimateEntity,
     ClimateEntityDescription,
     ClimateEntityFeature,
+    ClimateServiceArgument,
     HVACAction,
     HVACMode,
 )
-from homeassistant.const import (
-    ATTR_MODE,
-    ATTR_TEMPERATURE,
-    PRECISION_TENTHS,
-    UnitOfTemperature,
-)
+from homeassistant.const import PRECISION_TENTHS, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pyplumio.filters import deadband, on_change, throttle
@@ -32,7 +28,7 @@ from pyplumio.structures.thermostat_parameters import ATTR_THERMOSTAT_PARAMETERS
 
 from . import PlumEcomaxConfigEntry
 from .connection import EcomaxConnection
-from .const import ATTR_THERMOSTATS, DEFAULT_TOLERANCE
+from .const import ATTR_MODE, ATTR_THERMOSTATS, DEFAULT_TOLERANCE
 from .entity import (
     EcomaxEntityDescription,
     ThermostatEntity,
@@ -119,7 +115,7 @@ class EcomaxClimate(ThermostatEntity, ClimateEntity):
             )
             return
 
-        temperature = round(kwargs[ATTR_TEMPERATURE], 1)
+        temperature = round(kwargs[ClimateServiceArgument.TEMPERATURE], 1)
         self.device.set_nowait(self.target_temperature_name, temperature)
         self._attr_native_target_temperature = temperature
         self.async_write_ha_state()

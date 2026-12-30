@@ -4,22 +4,15 @@ import asyncio
 from unittest.mock import Mock, patch
 
 from freezegun import freeze_time
-from homeassistant.components.climate import ATTR_TARGET_TEMP_STEP
 from homeassistant.components.water_heater import (
-    ATTR_CURRENT_TEMPERATURE,
-    ATTR_MAX_TEMP,
-    ATTR_MIN_TEMP,
-    ATTR_OPERATION_LIST,
-    ATTR_OPERATION_MODE,
-    ATTR_TARGET_TEMP_HIGH,
-    ATTR_TARGET_TEMP_LOW,
-    ATTR_TEMPERATURE,
     DOMAIN as WATER_HEATER,
-    SERVICE_SET_OPERATION_MODE,
-    SERVICE_SET_TEMPERATURE,
     STATE_ECO,
     STATE_PERFORMANCE,
+    WaterHeaterCapabilityAttribute,
     WaterHeaterEntityFeature,
+    WaterHeaterService,
+    WaterHeaterServiceArgument,
+    WaterHeaterStateAttribute,
 )
 from homeassistant.const import ATTR_ENTITY_ID, ATTR_FRIENDLY_NAME, STATE_OFF
 from homeassistant.core import HomeAssistant, State
@@ -66,8 +59,11 @@ async def fixture_async_set_operation_mode():
     ):
         await hass.services.async_call(
             WATER_HEATER,
-            SERVICE_SET_OPERATION_MODE,
-            {ATTR_ENTITY_ID: entity_id, ATTR_OPERATION_MODE: operation_mode},
+            WaterHeaterService.SET_OPERATION_MODE,
+            {
+                ATTR_ENTITY_ID: entity_id,
+                WaterHeaterServiceArgument.OPERATION_MODE: operation_mode,
+            },
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -84,8 +80,11 @@ async def fixture_async_set_temperature():
     ):
         await hass.services.async_call(
             WATER_HEATER,
-            SERVICE_SET_TEMPERATURE,
-            {ATTR_ENTITY_ID: entity_id, ATTR_TEMPERATURE: temperature},
+            WaterHeaterService.SET_TEMPERATURE,
+            {
+                ATTR_ENTITY_ID: entity_id,
+                WaterHeaterServiceArgument.TEMPERATURE: temperature,
+            },
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -127,26 +126,26 @@ async def test_indirect_water_heater(
     assert isinstance(state, State)
     assert state.state == STATE_OFF
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Indirect water heater"
-    assert state.attributes[ATTR_MIN_TEMP] == 10
-    assert state.attributes[ATTR_MAX_TEMP] == 80
-    assert state.attributes[ATTR_OPERATION_LIST] == [
+    assert state.attributes[WaterHeaterCapabilityAttribute.MIN_TEMP] == 10
+    assert state.attributes[WaterHeaterCapabilityAttribute.MAX_TEMP] == 80
+    assert state.attributes[WaterHeaterCapabilityAttribute.OPERATION_LIST] == [
         STATE_OFF,
         STATE_PERFORMANCE,
         STATE_ECO,
     ]
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 0
-    assert state.attributes[ATTR_TEMPERATURE] == 50
-    assert state.attributes[ATTR_TARGET_TEMP_HIGH] == 50
-    assert state.attributes[ATTR_TARGET_TEMP_LOW] == 45
-    assert state.attributes[ATTR_OPERATION_MODE] == STATE_OFF
-    assert state.attributes[ATTR_TARGET_TEMP_STEP] == 1
+    assert state.attributes[WaterHeaterStateAttribute.CURRENT_TEMPERATURE] == 0
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMPERATURE] == 50
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_HIGH] == 50
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_LOW] == 45
+    assert state.attributes[WaterHeaterStateAttribute.OPERATION_MODE] == STATE_OFF
+    assert state.attributes[WaterHeaterCapabilityAttribute.TARGET_TEMP_STEP] == 1
 
     # Dispatch new water heater temperature.
     frozen_time.move_to("12:00:10")
     await connection.device.dispatch(water_heater_current_temperature_key, 51)
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 51
+    assert state.attributes[WaterHeaterStateAttribute.CURRENT_TEMPERATURE] == 51
 
     # Dispatch new water heater target temperature.
     frozen_time.move_to("12:00:10")
@@ -160,8 +159,8 @@ async def test_indirect_water_heater(
     )
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_TARGET_TEMP_HIGH] == 55
-    assert state.attributes[ATTR_TARGET_TEMP_LOW] == 50
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_HIGH] == 55
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_LOW] == 50
 
     # Dispatch new operation mode.
     await connection.device.dispatch(
@@ -175,7 +174,9 @@ async def test_indirect_water_heater(
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
     assert state.state == STATE_PERFORMANCE
-    assert state.attributes[ATTR_OPERATION_MODE] == STATE_PERFORMANCE
+    assert (
+        state.attributes[WaterHeaterStateAttribute.OPERATION_MODE] == STATE_PERFORMANCE
+    )
 
     # Dispatch new hysteresis value.
     await connection.device.dispatch(
@@ -188,7 +189,7 @@ async def test_indirect_water_heater(
     )
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_TARGET_TEMP_LOW] == 45
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_LOW] == 45
 
     # Test that water heater operation mode can be set.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -389,7 +390,7 @@ async def test_water_heater_deferred_registration(
     assert entity_registry.async_get(indirect_water_heater_entity_id) is not None
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 48.0
+    assert state.attributes[WaterHeaterStateAttribute.CURRENT_TEMPERATURE] == 48.0
 
     # Subsequent sibling key does not raise or double-register.
     await ecomax_p.dispatch(
@@ -442,7 +443,7 @@ async def test_water_heater_existing_registry_entry_without_data(
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
     assert state.state != "unavailable"
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 45.0
+    assert state.attributes[WaterHeaterStateAttribute.CURRENT_TEMPERATURE] == 45.0
 
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
         await async_set_temperature(hass, indirect_water_heater_entity_id, 55)
@@ -500,7 +501,7 @@ async def test_water_heater_hysteresis_as_first_event_writes_state(
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
     assert state.state != "unavailable"
-    assert state.attributes[ATTR_TARGET_TEMP_LOW] is None
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_LOW] is None
 
     # Subsequent target temperature uses the stored hysteresis.
     await ecomax_p.dispatch(
@@ -515,4 +516,4 @@ async def test_water_heater_hysteresis_as_first_event_writes_state(
 
     state = hass.states.get(indirect_water_heater_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_TARGET_TEMP_LOW] == 45
+    assert state.attributes[WaterHeaterStateAttribute.TARGET_TEMP_LOW] == 45

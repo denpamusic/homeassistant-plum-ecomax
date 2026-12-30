@@ -9,11 +9,11 @@ from homeassistant.components.logbook.const import (
     LOGBOOK_ENTRY_MESSAGE,
     LOGBOOK_ENTRY_NAME,
 )
-from homeassistant.const import ATTR_CODE, ATTR_NAME
+from homeassistant.const import ATTR_NAME
 from homeassistant.core import Event, HomeAssistant, callback
 from pyplumio.const import AlertType
 
-from .const import ATTR_FROM, ATTR_TO, DOMAIN, EVENT_PLUM_ECOMAX_ALERT
+from .const import ATTR_CODE, ATTR_FROM, ATTR_TO, DOMAIN, EVENT_PLUM_ECOMAX_ALERT
 
 DEFAULT_MESSAGE: Final = "encountered alert with code"
 
