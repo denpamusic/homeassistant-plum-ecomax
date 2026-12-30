@@ -11,7 +11,6 @@ from homeassistant.components.network import async_get_source_ip
 from homeassistant.components.network.const import IPV4_BROADCAST_ADDR
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
-    ATTR_CODE,
     ATTR_DEVICE_ID,
     ATTR_NAME,
     EVENT_HOMEASSISTANT_STOP,
@@ -33,6 +32,7 @@ from .connection import (
     async_resolve_host_name,
 )
 from .const import (
+    ATTR_CODE,
     ATTR_FROM,
     ATTR_MODULES,
     ATTR_PRODUCT,

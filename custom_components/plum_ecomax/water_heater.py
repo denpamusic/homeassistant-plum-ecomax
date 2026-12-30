@@ -7,20 +7,15 @@ from dataclasses import dataclass
 import logging
 from typing import Any, Final, override
 
-from homeassistant.components.climate import ATTR_TARGET_TEMP_STEP
 from homeassistant.components.water_heater import (
     STATE_ECO,
     STATE_PERFORMANCE,
     WaterHeaterEntity,
     WaterHeaterEntityDescription,
     WaterHeaterEntityFeature,
+    WaterHeaterServiceArgument,
 )
-from homeassistant.const import (
-    ATTR_TEMPERATURE,
-    PRECISION_TENTHS,
-    STATE_OFF,
-    UnitOfTemperature,
-)
+from homeassistant.const import PRECISION_TENTHS, STATE_OFF, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pyplumio.filters import deadband, on_change, throttle
@@ -56,7 +51,6 @@ ENTITY_DESCRIPTION = EcomaxWaterHeaterEntityDescription(
 class EcomaxWaterHeater(EcomaxEntity, WaterHeaterEntity):
     """Represents an ecoMAX water heater."""
 
-    _attr_extra_state_attributes = {ATTR_TARGET_TEMP_STEP: TEMPERATURE_STEP}
     _attr_hysteresis = 0
     _attr_operation_list = list(HA_TO_EM_STATE)
     _attr_precision = PRECISION_TENTHS
@@ -64,6 +58,7 @@ class EcomaxWaterHeater(EcomaxEntity, WaterHeaterEntity):
         WaterHeaterEntityFeature.TARGET_TEMPERATURE
         | WaterHeaterEntityFeature.OPERATION_MODE
     )
+    _attr_target_temperature_step = TEMPERATURE_STEP
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     entity_description: EcomaxWaterHeaterEntityDescription
 
@@ -77,7 +72,7 @@ class EcomaxWaterHeater(EcomaxEntity, WaterHeaterEntity):
             )
             return
 
-        temperature = kwargs[ATTR_TEMPERATURE]
+        temperature = kwargs[WaterHeaterServiceArgument.TEMPERATURE]
         self.device.set_nowait(target_temp_key, int(temperature))
         self._attr_native_target_temperature = temperature
         self.async_write_ha_state()

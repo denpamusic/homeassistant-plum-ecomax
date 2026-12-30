@@ -2,14 +2,13 @@
 
 from unittest.mock import patch
 
-from homeassistant.components.select.const import ATTR_OPTIONS, DOMAIN
-from homeassistant.const import (
-    ATTR_ENTITY_ID,
-    ATTR_FRIENDLY_NAME,
-    ATTR_OPTION,
-    SERVICE_SELECT_OPTION,
-    STATE_OFF,
+from homeassistant.components.select import (
+    DOMAIN,
+    SelectEntityCapabilityAttribute,
+    SelectService,
+    SelectServiceArgument,
 )
+from homeassistant.const import ATTR_ENTITY_ID, ATTR_FRIENDLY_NAME, STATE_OFF
 from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
 from pyplumio.parameters import ParameterValues
@@ -50,8 +49,8 @@ async def fixture_async_select_option():
     async def async_select_option(hass: HomeAssistant, entity_id: str, option: str):
         await hass.services.async_call(
             DOMAIN,
-            SERVICE_SELECT_OPTION,
-            {ATTR_ENTITY_ID: entity_id, ATTR_OPTION: option},
+            SelectService.SELECT_OPTION,
+            {ATTR_ENTITY_ID: entity_id, SelectServiceArgument.OPTION: option},
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -82,8 +81,12 @@ async def test_summer_mode_select(
     assert isinstance(state, State)
     assert state.state == STATE_WINTER
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Summer mode"
-    assert state.attributes[ATTR_OPTIONS] == [STATE_WINTER, STATE_SUMMER, STATE_AUTO]
-    options = state.attributes[ATTR_OPTIONS]
+    assert state.attributes[SelectEntityCapabilityAttribute.OPTIONS] == [
+        STATE_WINTER,
+        STATE_SUMMER,
+        STATE_AUTO,
+    ]
+    options = state.attributes[SelectEntityCapabilityAttribute.OPTIONS]
 
     # Dispatch new value.
     await dispatch_value(
@@ -133,13 +136,13 @@ async def test_mixer_work_mode_select(
     assert isinstance(state, State)
     assert state.state == STATE_OFF
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Mixer 1 Work mode"
-    assert state.attributes[ATTR_OPTIONS] == [
+    assert state.attributes[SelectEntityCapabilityAttribute.OPTIONS] == [
         STATE_OFF,
         STATE_HEATING,
         STATE_HEATED_FLOOR,
         STATE_PUMP_ONLY,
     ]
-    options = state.attributes[ATTR_OPTIONS]
+    options = state.attributes[SelectEntityCapabilityAttribute.OPTIONS]
 
     # Dispatch new value.
     await connection.device.mixers[0].dispatch(
@@ -188,12 +191,12 @@ async def test_circuit_work_mode_select(
     assert isinstance(state, State)
     assert state.state == STATE_OFF
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Circuit 2 Work mode"
-    assert state.attributes[ATTR_OPTIONS] == [
+    assert state.attributes[SelectEntityCapabilityAttribute.OPTIONS] == [
         STATE_OFF,
         STATE_HEATING,
         STATE_HEATED_FLOOR,
     ]
-    options = state.attributes[ATTR_OPTIONS]
+    options = state.attributes[SelectEntityCapabilityAttribute.OPTIONS]
 
     # Dispatch new value.
     await connection.device.mixers[1].dispatch(

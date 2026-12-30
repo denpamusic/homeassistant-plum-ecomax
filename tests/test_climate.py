@@ -6,23 +6,16 @@ from unittest.mock import Mock, patch
 
 from freezegun import freeze_time
 from homeassistant.components.climate import (
-    ATTR_CURRENT_TEMPERATURE,
-    ATTR_HVAC_ACTION,
-    ATTR_HVAC_MODES,
-    ATTR_MAX_TEMP,
-    ATTR_MIN_TEMP,
-    ATTR_PRESET_MODE,
-    ATTR_PRESET_MODES,
-    ATTR_TARGET_TEMP_STEP,
-    ATTR_TEMPERATURE,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
     DOMAIN as CLIMATE,
     PRESET_COMFORT,
     PRESET_ECO,
-    SERVICE_SET_PRESET_MODE,
-    SERVICE_SET_TEMPERATURE,
+    ClimateEntityCapabilityAttribute,
     ClimateEntityFeature,
+    ClimateEntityStateAttribute,
+    ClimateService,
+    ClimateServiceArgument,
     HVACAction,
     HVACMode,
 )
@@ -83,8 +76,11 @@ async def fixture_async_set_preset_mode():
     ):
         await hass.services.async_call(
             CLIMATE,
-            SERVICE_SET_PRESET_MODE,
-            {ATTR_ENTITY_ID: entity_id, ATTR_PRESET_MODE: preset_mode},
+            ClimateService.SET_PRESET_MODE,
+            {
+                ATTR_ENTITY_ID: entity_id,
+                ClimateServiceArgument.PRESET_MODE: preset_mode,
+            },
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -101,8 +97,11 @@ async def fixture_async_set_temperature():
     ):
         await hass.services.async_call(
             CLIMATE,
-            SERVICE_SET_TEMPERATURE,
-            {ATTR_ENTITY_ID: entity_id, ATTR_TEMPERATURE: temperature},
+            ClimateService.SET_TEMPERATURE,
+            {
+                ATTR_ENTITY_ID: entity_id,
+                ClimateServiceArgument.TEMPERATURE: temperature,
+            },
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -144,13 +143,17 @@ async def test_thermostat(
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
     assert state.state == HVACMode.HEAT
-    assert state.attributes[ATTR_HVAC_MODES] == [HVACMode.HEAT]
-    assert state.attributes[ATTR_MIN_TEMP] == 10
-    assert state.attributes[ATTR_MAX_TEMP] == 35
+    assert state.attributes[ClimateEntityCapabilityAttribute.HVAC_MODES] == [
+        HVACMode.HEAT
+    ]
+    assert state.attributes[ClimateEntityCapabilityAttribute.MIN_TEMP] == 10
+    assert state.attributes[ClimateEntityCapabilityAttribute.MAX_TEMP] == 35
     assert isclose(
-        state.attributes[ATTR_TARGET_TEMP_STEP], 0.1, rel_tol=FLOAT_TOLERANCE
+        state.attributes[ClimateEntityCapabilityAttribute.TARGET_TEMP_STEP],
+        0.1,
+        rel_tol=FLOAT_TOLERANCE,
     )
-    assert state.attributes[ATTR_PRESET_MODES] == [
+    assert state.attributes[ClimateEntityCapabilityAttribute.PRESET_MODES] == [
         PRESET_SCHEDULE,
         PRESET_ECO,
         PRESET_COMFORT,
@@ -160,9 +163,9 @@ async def test_thermostat(
         PRESET_HOLIDAYS,
         PRESET_ANTIFREEZE,
     ]
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 0
-    assert state.attributes[ATTR_HVAC_ACTION] == HVACAction.IDLE
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_SCHEDULE
+    assert state.attributes[ClimateEntityStateAttribute.CURRENT_TEMPERATURE] == 0
+    assert state.attributes[ClimateEntityStateAttribute.HVAC_ACTION] == HVACAction.IDLE
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_SCHEDULE
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Thermostat 1 Thermostat"
 
     # Dispatch new room temperature.
@@ -172,7 +175,7 @@ async def test_thermostat(
     )
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 18
+    assert state.attributes[ClimateEntityStateAttribute.CURRENT_TEMPERATURE] == 18
 
     # Dispatch new thermostat state.
     await connection.device.thermostats[0].dispatch(
@@ -180,7 +183,7 @@ async def test_thermostat(
     )
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_ECO
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_ECO
 
     # Dispatch unknown thermostat state and check for log message.
     await connection.device.thermostats[0].dispatch(thermostat_state_key, 99)
@@ -190,7 +193,9 @@ async def test_thermostat(
     await connection.device.thermostats[0].dispatch(thermostat_contacts_key, True)
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_HVAC_ACTION] == HVACAction.HEATING
+    assert (
+        state.attributes[ClimateEntityStateAttribute.HVAC_ACTION] == HVACAction.HEATING
+    )
 
     # Dispatch new thermostat target temperature.
     await connection.device.thermostats[0].dispatch(
@@ -209,7 +214,7 @@ async def test_thermostat(
     )
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_TEMPERATURE] == 11
+    assert state.attributes[ClimateEntityStateAttribute.TARGET_TEMPERATURE] == 11
 
     # Test that thermostat preset mode can be set.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -219,7 +224,7 @@ async def test_thermostat(
     mock_set_nowait.assert_called_once_with(
         thermostat_mode_key, HA_TO_EM_MODE[PRESET_COMFORT]
     )
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_COMFORT
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_COMFORT
 
     # Test without thermostat.
     await hass.config_entries.async_remove(config_entry.entry_id)
@@ -283,7 +288,7 @@ async def test_thermostat_presets(
 
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_AIRING
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_AIRING
 
     # Test that exiting airing mode works.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -301,7 +306,7 @@ async def test_thermostat_presets(
 
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_SCHEDULE
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_SCHEDULE
 
     # Test that target temperature name is correct when
     # in day mode (schedule).
@@ -366,10 +371,14 @@ async def test_thermostat_before_parameters_arrive(
     thermostat_entity_id = "climate.ecomax_thermostat_1_thermostat"
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_SCHEDULE
-    assert state.attributes[ATTR_TEMPERATURE] == 16.0
-    assert state.attributes[ATTR_MIN_TEMP] == DEFAULT_MIN_TEMP
-    assert state.attributes[ATTR_MAX_TEMP] == DEFAULT_MAX_TEMP
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_SCHEDULE
+    assert state.attributes[ClimateEntityStateAttribute.TARGET_TEMPERATURE] == 16.0
+    assert (
+        state.attributes[ClimateEntityCapabilityAttribute.MIN_TEMP] == DEFAULT_MIN_TEMP
+    )
+    assert (
+        state.attributes[ClimateEntityCapabilityAttribute.MAX_TEMP] == DEFAULT_MAX_TEMP
+    )
 
     # Guard async_set_temperature when target_temperature_name is None.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -381,15 +390,19 @@ async def test_thermostat_before_parameters_arrive(
         in caplog.text
     )
     assert isinstance(state, State)
-    assert state.attributes[ATTR_TEMPERATURE] == 16.0
+    assert state.attributes[ClimateEntityStateAttribute.TARGET_TEMPERATURE] == 16.0
 
     # Also verify non-schedule preset before thermostat_parameters arrives.
     await thermostat.dispatch("state", HA_TO_EM_MODE[PRESET_COMFORT])
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_COMFORT
-    assert state.attributes[ATTR_MIN_TEMP] == DEFAULT_MIN_TEMP
-    assert state.attributes[ATTR_MAX_TEMP] == DEFAULT_MAX_TEMP
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_COMFORT
+    assert (
+        state.attributes[ClimateEntityCapabilityAttribute.MIN_TEMP] == DEFAULT_MIN_TEMP
+    )
+    assert (
+        state.attributes[ClimateEntityCapabilityAttribute.MAX_TEMP] == DEFAULT_MAX_TEMP
+    )
 
     # Switch back to schedule and dispatch thermostat_parameters.
     await thermostat.dispatch("state", HA_TO_EM_MODE[PRESET_SCHEDULE])
@@ -404,8 +417,8 @@ async def test_thermostat_before_parameters_arrive(
 
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_MIN_TEMP] == 12.0
-    assert state.attributes[ATTR_MAX_TEMP] == 28.0
+    assert state.attributes[ClimateEntityCapabilityAttribute.MIN_TEMP] == 12.0
+    assert state.attributes[ClimateEntityCapabilityAttribute.MAX_TEMP] == 28.0
 
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
         state = await async_set_temperature(hass, thermostat_entity_id, 18.5)
@@ -460,8 +473,8 @@ async def test_thermostat_registered_after_setup(
     assert entity_registry.async_get(thermostat_entity_id) is not None
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 20.0
-    assert state.attributes[ATTR_TEMPERATURE] == 16.0
+    assert state.attributes[ClimateEntityStateAttribute.CURRENT_TEMPERATURE] == 20.0
+    assert state.attributes[ClimateEntityStateAttribute.TARGET_TEMPERATURE] == 16.0
 
 
 @pytest.mark.usefixtures("ecomax_p")
@@ -499,7 +512,7 @@ async def test_thermostat_set_preset_mode_before_parameters_arrive(
         "Cannot set preset mode before thermostat parameters are loaded" in caplog.text
     )
     assert isinstance(state, State)
-    assert state.attributes[ATTR_PRESET_MODE] == PRESET_SCHEDULE
+    assert state.attributes[ClimateEntityStateAttribute.PRESET_MODE] == PRESET_SCHEDULE
 
 
 @pytest.mark.usefixtures("ecomax_p", "thermostats")
@@ -516,8 +529,8 @@ async def test_thermostat_parameters_refresh_bounds_when_target_name_unchanged(
 
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_MIN_TEMP] == 10.0
-    assert state.attributes[ATTR_MAX_TEMP] == 35.0
+    assert state.attributes[ClimateEntityCapabilityAttribute.MIN_TEMP] == 10.0
+    assert state.attributes[ClimateEntityCapabilityAttribute.MAX_TEMP] == 35.0
 
     await connection.device.thermostats[0].dispatch(
         ATTR_THERMOSTAT_PARAMETERS,
@@ -530,8 +543,8 @@ async def test_thermostat_parameters_refresh_bounds_when_target_name_unchanged(
 
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_MIN_TEMP] == 14.0
-    assert state.attributes[ATTR_MAX_TEMP] == 26.0
+    assert state.attributes[ClimateEntityCapabilityAttribute.MIN_TEMP] == 14.0
+    assert state.attributes[ClimateEntityCapabilityAttribute.MAX_TEMP] == 26.0
 
 
 @pytest.mark.usefixtures("ecomax_p", "thermostats")
@@ -657,11 +670,13 @@ async def test_thermostat_deferred_until_backing_key_arrives(
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
     assert state.state == HVACMode.HEAT
-    assert state.attributes[ATTR_CURRENT_TEMPERATURE] == 21.5
+    assert state.attributes[ClimateEntityStateAttribute.CURRENT_TEMPERATURE] == 21.5
 
     # Subsequent sibling key updates state without double-registering.
     await thermostat.dispatch("contacts", True)
     await hass.async_block_till_done()
     state = hass.states.get(thermostat_entity_id)
     assert isinstance(state, State)
-    assert state.attributes[ATTR_HVAC_ACTION] == HVACAction.HEATING
+    assert (
+        state.attributes[ClimateEntityStateAttribute.HVAC_ACTION] == HVACAction.HEATING
+    )

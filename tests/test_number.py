@@ -4,15 +4,12 @@ from math import isclose
 from unittest.mock import patch
 
 from homeassistant.components.number import (
-    ATTR_MAX,
-    ATTR_MIN,
-    ATTR_MODE,
-    ATTR_STEP,
-    ATTR_VALUE,
     DOMAIN,
-    SERVICE_SET_VALUE,
     NumberDeviceClass,
+    NumberEntityCapabilityAttribute,
     NumberMode,
+    NumberService,
+    NumberServiceArgument,
 )
 from homeassistant.const import (
     ATTR_DEVICE_CLASS,
@@ -56,8 +53,8 @@ async def fixture_async_set_value():
     async def async_set_value(hass: HomeAssistant, entity_id: str, value: float):
         await hass.services.async_call(
             DOMAIN,
-            SERVICE_SET_VALUE,
-            {ATTR_ENTITY_ID: entity_id, ATTR_VALUE: value},
+            NumberService.SET_VALUE,
+            {ATTR_ENTITY_ID: entity_id, NumberServiceArgument.VALUE: value},
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -89,10 +86,10 @@ async def test_target_heating_temperature_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Target heating temperature"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -108,8 +105,8 @@ async def test_target_heating_temperature_number(
     state = hass.states.get(target_heating_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "65.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -144,10 +141,10 @@ async def test_minimum_heating_temperature_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Minimum heating temperature"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -163,8 +160,8 @@ async def test_minimum_heating_temperature_number(
     state = hass.states.get(minimum_heating_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "30.0"
-    assert state.attributes[ATTR_MIN] == 10
-    assert state.attributes[ATTR_MAX] == 40
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 10
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 40
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -199,10 +196,10 @@ async def test_maximum_heating_temperature_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Maximum heating temperature"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -218,8 +215,8 @@ async def test_maximum_heating_temperature_number(
     state = hass.states.get(maximum_heating_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "90.0"
-    assert state.attributes[ATTR_MIN] == 60
-    assert state.attributes[ATTR_MAX] == 90
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 60
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 90
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -254,10 +251,10 @@ async def test_grate_mode_temperature_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Grate mode temperature"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -273,8 +270,8 @@ async def test_grate_mode_temperature_number(
     state = hass.states.get(grate_mode_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "65.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -309,10 +306,10 @@ async def test_fuzzy_logic_minimum_power_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fuzzy logic minimum power"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
 
     # Dispatch new state.
     await dispatch_value(
@@ -327,8 +324,8 @@ async def test_fuzzy_logic_minimum_power_number(
     state = hass.states.get(fuzzy_logic_minimum_power_entity_id)
     assert isinstance(state, State)
     assert state.state == "30.0"
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 50
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 50
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -363,10 +360,10 @@ async def test_fuzzy_logic_maximum_power_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fuzzy logic maximum power"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfRatio.PERCENTAGE
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
 
     # Dispatch new state.
     await dispatch_value(
@@ -381,8 +378,8 @@ async def test_fuzzy_logic_maximum_power_number(
     state = hass.states.get(fuzzy_logic_maximum_power_entity_id)
     assert isinstance(state, State)
     assert state.state == "50.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 100
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 100
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -417,10 +414,18 @@ async def test_fuel_calorific_value_number(
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "ecoMAX Fuel calorific value"
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == "kWh/kg"
-    assert state.attributes[ATTR_MIN] == 0
-    assert isclose(state.attributes[ATTR_MAX], 0.1, rel_tol=FLOAT_TOLERANCE)
-    assert isclose(state.attributes[ATTR_STEP], 0.1, rel_tol=FLOAT_TOLERANCE)
-    assert state.attributes[ATTR_MODE] == NumberMode.BOX
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert isclose(
+        state.attributes[NumberEntityCapabilityAttribute.MAX],
+        0.1,
+        rel_tol=FLOAT_TOLERANCE,
+    )
+    assert isclose(
+        state.attributes[NumberEntityCapabilityAttribute.STEP],
+        0.1,
+        rel_tol=FLOAT_TOLERANCE,
+    )
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.BOX
 
     # Dispatch new state.
     await dispatch_value(
@@ -435,8 +440,16 @@ async def test_fuel_calorific_value_number(
     state = hass.states.get(fuel_calorific_value_entity_id)
     assert isinstance(state, State)
     assert state.state == "4.7"
-    assert isclose(state.attributes[ATTR_MIN], 4.0, rel_tol=FLOAT_TOLERANCE)
-    assert isclose(state.attributes[ATTR_MAX], 5.0, rel_tol=FLOAT_TOLERANCE)
+    assert isclose(
+        state.attributes[NumberEntityCapabilityAttribute.MIN],
+        4.0,
+        rel_tol=FLOAT_TOLERANCE,
+    )
+    assert isclose(
+        state.attributes[NumberEntityCapabilityAttribute.MAX],
+        5.0,
+        rel_tol=FLOAT_TOLERANCE,
+    )
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -476,10 +489,10 @@ async def test_mixer_target_mixer_temperature_number(
         == "ecoMAX Mixer 1 Target mixer temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -494,8 +507,8 @@ async def test_mixer_target_mixer_temperature_number(
     state = hass.states.get(target_mixer_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "65.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -535,10 +548,10 @@ async def test_mixer_minimum_mixer_temperature_number(
         == "ecoMAX Mixer 1 Minimum mixer temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -553,8 +566,8 @@ async def test_mixer_minimum_mixer_temperature_number(
     state = hass.states.get(minimum_mixer_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "30.0"
-    assert state.attributes[ATTR_MIN] == 10
-    assert state.attributes[ATTR_MAX] == 40
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 10
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 40
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -594,10 +607,10 @@ async def test_mixer_maximum_mixer_temperature_number(
         == "ecoMAX Mixer 1 Maximum mixer temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -612,8 +625,8 @@ async def test_mixer_maximum_mixer_temperature_number(
     state = hass.states.get(maximum_mixer_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "90.0"
-    assert state.attributes[ATTR_MIN] == 60
-    assert state.attributes[ATTR_MAX] == 90
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 60
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 90
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -653,10 +666,10 @@ async def test_circuit_target_circuit_temperature_number(
         == "ecoMAX Circuit 1 Target circuit temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -671,8 +684,8 @@ async def test_circuit_target_circuit_temperature_number(
     state = hass.states.get(target_circuit_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "65.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -712,10 +725,10 @@ async def test_circuit_minimum_circuit_temperature_number(
         == "ecoMAX Circuit 2 Minimum circuit temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -730,8 +743,8 @@ async def test_circuit_minimum_circuit_temperature_number(
     state = hass.states.get(minimum_circuit_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "30.0"
-    assert state.attributes[ATTR_MIN] == 10
-    assert state.attributes[ATTR_MAX] == 40
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 10
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 40
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -771,10 +784,10 @@ async def test_circuit_maximum_circuit_temperature_number(
         == "ecoMAX Circuit 2 Maximum circuit temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -789,8 +802,8 @@ async def test_circuit_maximum_circuit_temperature_number(
     state = hass.states.get(maximum_circuit_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "90.0"
-    assert state.attributes[ATTR_MIN] == 60
-    assert state.attributes[ATTR_MAX] == 90
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 60
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 90
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -830,10 +843,10 @@ async def test_circuit_day_target_circuit_temperature_number(
         == "ecoMAX Circuit 2 Day target circuit temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -848,8 +861,8 @@ async def test_circuit_day_target_circuit_temperature_number(
     state = hass.states.get(day_target_circuit_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "65.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -891,10 +904,10 @@ async def test_circuit_night_target_circuit_temperature_number(
         == "ecoMAX Circuit 2 Night target circuit temperature"
     )
     assert state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.CELSIUS
-    assert state.attributes[ATTR_MIN] == 0
-    assert state.attributes[ATTR_MAX] == 1
-    assert state.attributes[ATTR_STEP] == 1
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 0
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == 1
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
     assert state.attributes[ATTR_DEVICE_CLASS] == NumberDeviceClass.TEMPERATURE
 
     # Dispatch new state.
@@ -909,8 +922,8 @@ async def test_circuit_night_target_circuit_temperature_number(
     state = hass.states.get(night_target_circuit_temperature_entity_id)
     assert isinstance(state, State)
     assert state.state == "65.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:
@@ -1009,10 +1022,10 @@ async def test_custom_numbers(
     assert isinstance(state, State)
     assert state.state == "0.0"
     assert state.attributes[ATTR_FRIENDLY_NAME] == friendly_name
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 50
-    assert state.attributes[ATTR_STEP] == step
-    assert state.attributes[ATTR_MODE] == NumberMode.AUTO
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 50
+    assert state.attributes[NumberEntityCapabilityAttribute.STEP] == step
+    assert state.attributes[NumberEntityCapabilityAttribute.MODE] == NumberMode.AUTO
 
     if device_class:
         assert state.attributes[ATTR_DEVICE_CLASS] == device_class
@@ -1036,8 +1049,8 @@ async def test_custom_numbers(
     state = hass.states.get(entity_id)
     assert isinstance(state, State)
     assert state.state == "45.0"
-    assert state.attributes[ATTR_MIN] == 30
-    assert state.attributes[ATTR_MAX] == 80
+    assert state.attributes[NumberEntityCapabilityAttribute.MIN] == 30
+    assert state.attributes[NumberEntityCapabilityAttribute.MAX] == 80
 
     # Set new state.
     with patch("pyplumio.devices.Device.set_nowait") as mock_set_nowait:

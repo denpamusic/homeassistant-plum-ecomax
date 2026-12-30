@@ -2,11 +2,7 @@
 
 from unittest.mock import patch
 
-from homeassistant.components.switch import (
-    DOMAIN as SWITCH,
-    SERVICE_TURN_OFF,
-    SERVICE_TURN_ON,
-)
+from homeassistant.components.switch import DOMAIN as SWITCH, SwitchService
 from homeassistant.const import (
     ATTR_ENTITY_ID,
     ATTR_FRIENDLY_NAME,
@@ -58,7 +54,7 @@ async def fixture_async_turn_on():
     async def async_turn_on(hass: HomeAssistant, entity_id: str):
         await hass.services.async_call(
             SWITCH,
-            SERVICE_TURN_ON,
+            SwitchService.TURN_ON,
             {ATTR_ENTITY_ID: entity_id},
             blocking=True,
         )
@@ -74,7 +70,7 @@ async def fixture_async_turn_off():
     async def async_turn_off(hass: HomeAssistant, entity_id: str):
         await hass.services.async_call(
             SWITCH,
-            SERVICE_TURN_OFF,
+            SwitchService.TURN_OFF,
             {ATTR_ENTITY_ID: entity_id},
             blocking=True,
         )
