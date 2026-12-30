@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import EntityCategory
 from pyplumio.const import ATTR_CONNECTED
+from pyplumio.structures.regulator_data import ATTR_REGDATA
 from pyplumio.structures.sensor_data import (
     ATTR_CIRCULATION_PUMP,
     ATTR_FAN,
@@ -31,7 +32,7 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import ATTR_ENTITIES, ATTR_REGDATA
+from custom_components.plum_ecomax.const import CONF_ENTITIES
 from tests.conftest import dispatch_value
 
 
@@ -461,7 +462,7 @@ async def test_custom_binary_sensors(
     """Test custom binary sensors."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.BINARY_SENSOR: {
                     "custom_binary_sensor": {
                         "name": "Test custom binary sensor",
@@ -502,7 +503,7 @@ async def test_custom_regdata_binary_sensors(
     """Test custom regdata binary sensors."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.BINARY_SENSOR: {
                     "9000": {
                         "name": "Test custom regdata binary",

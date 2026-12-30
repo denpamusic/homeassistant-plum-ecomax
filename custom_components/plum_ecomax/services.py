@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import difflib
+from enum import StrEnum, unique
 import logging
 from typing import TYPE_CHECKING, Annotated, Final, NotRequired, TypedDict, cast
 
@@ -26,21 +27,27 @@ import probatio
 from pyplumio.const import State, UnitOfMeasurement
 from pyplumio.devices import Device, LogicalDevice
 from pyplumio.parameters import Number, Numeric, Parameter
-from pyplumio.structures.product_info import ProductInfo
-from pyplumio.structures.schedules import Schedule, ScheduleDay
+from pyplumio.structures.product_info import ATTR_PRODUCT, ProductInfo
+from pyplumio.structures.schedules import ATTR_SCHEDULES, Schedule, ScheduleDay
 
 from .connection import DEFAULT_TIMEOUT, EcomaxConnection
-from .const import ATTR_PRODUCT, ATTR_VALUE, DOMAIN, Preset, ScheduleType, Weekday
+from .const import DOMAIN, Preset, ScheduleType, Weekday
 
 if TYPE_CHECKING:
     from . import PlumEcomaxConfigEntry
 
-ATTR_START: Final = "start"
-ATTR_END: Final = "end"
-ATTR_PRESET: Final = "preset"
-ATTR_SCHEDULES: Final = "schedules"
-ATTR_TYPE: Final = "type"
-ATTR_WEEKDAYS: Final = "weekdays"
+
+@unique
+class EcomaxServiceArgument(StrEnum):
+    """Store keys for plum ecoMAX service arguments."""
+
+    START = "start"
+    END = "end"
+    PRESET = "preset"
+    TYPE = "type"
+    WEEKDAYS = "weekdays"
+    VALUE = "value"
+
 
 SERVICE_GET_PARAMETER = "get_parameter"
 SERVICE_GET_PARAMETER_SCHEMA = probatio.Schema(
@@ -55,7 +62,7 @@ SERVICE_SET_PARAMETER_SCHEMA = probatio.Schema(
     {
         probatio.Required(ATTR_DEVICE_ID): str,
         probatio.Required(ATTR_NAME): cv.string,
-        probatio.Required(ATTR_VALUE): probatio.Any(
+        probatio.Required(EcomaxServiceArgument.VALUE): probatio.Any(
             probatio.Coerce(float), STATE_ON, STATE_OFF
         ),
     }
@@ -65,8 +72,10 @@ SERVICE_GET_SCHEDULE = "get_schedule"
 SERVICE_GET_SCHEDULE_SCHEMA = probatio.Schema(
     {
         probatio.Required(ATTR_DEVICE_ID): str,
-        probatio.Required(ATTR_TYPE): probatio.All(str, probatio.In(ScheduleType)),
-        probatio.Required(ATTR_WEEKDAYS): probatio.All(
+        probatio.Required(EcomaxServiceArgument.TYPE): probatio.All(
+            str, probatio.In(ScheduleType)
+        ),
+        probatio.Required(EcomaxServiceArgument.WEEKDAYS): probatio.All(
             cv.ensure_list, [probatio.In(Weekday)]
         ),
     }
@@ -76,15 +85,21 @@ SERVICE_SET_SCHEDULE = "set_schedule"
 SERVICE_SET_SCHEDULE_SCHEMA = probatio.Schema(
     {
         probatio.Required(ATTR_DEVICE_ID): str,
-        probatio.Required(ATTR_TYPE): probatio.All(str, probatio.In(ScheduleType)),
-        probatio.Required(ATTR_WEEKDAYS): probatio.All(
+        probatio.Required(EcomaxServiceArgument.TYPE): probatio.All(
+            str, probatio.In(ScheduleType)
+        ),
+        probatio.Required(EcomaxServiceArgument.WEEKDAYS): probatio.All(
             cv.ensure_list, [probatio.In(Weekday)]
         ),
-        probatio.Required(ATTR_PRESET): probatio.All(str, probatio.In(Preset)),
-        probatio.Optional(ATTR_START, default="00:00:00"): probatio.Datetime(
-            "%H:%M:%S"
+        probatio.Required(EcomaxServiceArgument.PRESET): probatio.All(
+            str, probatio.In(Preset)
         ),
-        probatio.Optional(ATTR_END, default="00:00:00"): probatio.Datetime("%H:%M:%S"),
+        probatio.Optional(
+            EcomaxServiceArgument.START, default="00:00:00"
+        ): probatio.Datetime("%H:%M:%S"),
+        probatio.Optional(
+            EcomaxServiceArgument.END, default="00:00:00"
+        ): probatio.Datetime("%H:%M:%S"),
     }
 )
 
@@ -310,7 +325,7 @@ def async_set_device_parameter(
 ) -> ParameterResponse:
     """Set a device parameter."""
     name = service_call.data[ATTR_NAME]
-    value = service_call.data[ATTR_VALUE]
+    value = service_call.data[EcomaxServiceArgument.VALUE]
     parameter = async_validate_device_parameter(device, name)
     try:
         parameter.set_nowait(value, timeout=DEFAULT_TIMEOUT)
@@ -403,8 +418,8 @@ def async_setup_get_schedule_service(hass: HomeAssistant) -> None:
     @service.verify_domain_control(DOMAIN)
     async def _async_get_schedule_service(service_call: ServiceCall) -> ServiceResponse:
         """Service to get a schedule."""
-        schedule_type: str = service_call.data[ATTR_TYPE]
-        weekdays: list[str] = service_call.data[ATTR_WEEKDAYS]
+        schedule_type: str = service_call.data[EcomaxServiceArgument.TYPE]
+        weekdays: list[str] = service_call.data[EcomaxServiceArgument.WEEKDAYS]
         device = async_extract_device_from_service(hass, service_call)
         schedule = async_validate_schedule(device, schedule_type)
         return cast(
@@ -422,11 +437,11 @@ def async_setup_get_schedule_service(hass: HomeAssistant) -> None:
 
 async def async_set_device_schedule(device: Device, service_call: ServiceCall) -> None:
     """Set device schedule."""
-    schedule_type = service_call.data[ATTR_TYPE]
-    weekdays = service_call.data[ATTR_WEEKDAYS]
-    preset = service_call.data[ATTR_PRESET]
-    start_time = service_call.data[ATTR_START]
-    end_time = service_call.data[ATTR_END]
+    schedule_type = service_call.data[EcomaxServiceArgument.TYPE]
+    weekdays = service_call.data[EcomaxServiceArgument.WEEKDAYS]
+    preset = service_call.data[EcomaxServiceArgument.PRESET]
+    start_time = service_call.data[EcomaxServiceArgument.START]
+    end_time = service_call.data[EcomaxServiceArgument.END]
     schedule = async_validate_schedule(device, schedule_type)
     for weekday in weekdays:
         schedule_day: ScheduleDay = getattr(schedule, weekday)
@@ -490,7 +505,7 @@ def async_setup_services(hass: HomeAssistant) -> bool:
         SERVICE_CALIBRATE_METER,
         entity_domain=SENSOR_DOMAIN,
         func="async_calibrate_meter",
-        schema={probatio.Required(ATTR_VALUE): cv.positive_float},
+        schema={probatio.Required(EcomaxServiceArgument.VALUE): cv.positive_float},
     )
 
     return True

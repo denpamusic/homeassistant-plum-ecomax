@@ -9,7 +9,7 @@ from pyplumio import __version__ as pyplumio_version
 from pyplumio.protocol import Statistics
 
 from . import DOMAIN, PlumEcomaxConfigEntry
-from .const import ATTR_ENTITIES
+from .const import CONF_ENTITIES
 
 
 async def system_health_info(hass: HomeAssistant) -> dict[str, Any]:
@@ -28,7 +28,7 @@ async def system_health_info(hass: HomeAssistant) -> dict[str, Any]:
     else:
         failure_rate_string = f"{round(failure_rate, 2)} %"
 
-    custom_entities: dict[Platform, dict] = config_entry.options.get(ATTR_ENTITIES, {})
+    custom_entities: dict[Platform, dict] = config_entry.options.get(CONF_ENTITIES, {})
 
     return {
         "pyplumio_version": pyplumio_version,

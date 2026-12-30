@@ -40,16 +40,16 @@ from pyplumio.const import ProductType
 from pyplumio.devices.ecomax import EcoMAX
 from pyplumio.exceptions import ConnectionFailedError
 from pyplumio.structures.product_info import ProductInfo
+from pyplumio.structures.regulator_data import ATTR_REGDATA
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.plum_ecomax.config_flow import generate_edit_schema
 from custom_components.plum_ecomax.const import (
-    ATTR_ENTITIES,
-    ATTR_REGDATA,
     CONF_BAUDRATE,
     CONF_CONNECTION_TYPE,
     CONF_DEVICE,
+    CONF_ENTITIES,
     CONF_HOST,
     CONF_KEY,
     CONF_MODEL,
@@ -890,7 +890,7 @@ async def test_add_entity(
         assert result5["errors"] == expected_errors
     else:
         assert result5["type"] is FlowResultType.CREATE_ENTRY
-        assert result5["data"] == {ATTR_ENTITIES: {platform: expected_data}}
+        assert result5["data"] == {CONF_ENTITIES: {platform: expected_data}}
 
 
 @pytest.mark.usefixtures("ecomax_860p3_o", "mixers")
@@ -980,7 +980,7 @@ async def test_add_entity_with_colliding_key(
     """Test raising an error on key collision."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.BINARY_SENSOR: {
                     "custom_binary_sensor": {
                         CONF_NAME: "Custom binary sensor",
@@ -1180,7 +1180,7 @@ async def test_edit_entity(
     setup_config_entry,
 ) -> None:
     """Test editing an existing entity in a config entry."""
-    await setup_config_entry({ATTR_ENTITIES: {platform: entity_details}})
+    await setup_config_entry({CONF_ENTITIES: {platform: entity_details}})
     result = await setup_options_flow(hass, config_entry)
 
     # Get the entity select form.
@@ -1203,7 +1203,7 @@ async def test_edit_entity(
         result3["flow_id"], user_input=user_input
     )
     assert result5["type"] is FlowResultType.CREATE_ENTRY
-    assert result5["data"] == {ATTR_ENTITIES: {platform: expected_data}}
+    assert result5["data"] == {CONF_ENTITIES: {platform: expected_data}}
 
 
 @pytest.mark.usefixtures("connection", "ecomax_860p3_o", "custom_fields")
@@ -1213,7 +1213,7 @@ async def test_edit_entity_with_invalid_source_device(
     """Test editing an existing entity in a config entry."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.BINARY_SENSOR: {
                     "custom_binary_sensor": {
                         CONF_NAME: "Custom binary sensor",
@@ -1280,7 +1280,7 @@ async def test_remove_entity(
 
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.BINARY_SENSOR: {
                     "custom_binary_sensor": {
                         CONF_NAME: "Custom binary sensor",
@@ -1313,7 +1313,7 @@ async def test_remove_entity(
     )
     assert result3["type"] is FlowResultType.CREATE_ENTRY
     assert result3["data"] == {
-        ATTR_ENTITIES: {Platform.BINARY_SENSOR: {}, Platform.SENSOR: custom_sensor}
+        CONF_ENTITIES: {Platform.BINARY_SENSOR: {}, Platform.SENSOR: custom_sensor}
     }
 
     assert not entity_registry.async_get("binary_sensor.ecomax_custom_binary_sensor")
@@ -1620,5 +1620,5 @@ async def test_options_flow_unit_of_measurement_validation(
     else:
         assert result5["type"] is FlowResultType.CREATE_ENTRY
         entity_key = user_input[CONF_KEY]
-        saved = result5["data"][ATTR_ENTITIES][platform][entity_key]
+        saved = result5["data"][CONF_ENTITIES][platform][entity_key]
         assert saved[CONF_UNIT_OF_MEASUREMENT] == user_input[CONF_UNIT_OF_MEASUREMENT]

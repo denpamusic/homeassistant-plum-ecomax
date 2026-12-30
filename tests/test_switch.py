@@ -29,7 +29,7 @@ from pyplumio.structures.ecomax_parameters import ATTR_ECOMAX_CONTROL
 import pytest
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import ATTR_ENTITIES
+from custom_components.plum_ecomax.const import CONF_ENTITIES
 from tests.conftest import dispatch_value
 
 
@@ -827,7 +827,7 @@ async def test_custom_switches(
     custom_switch_key = "custom_switch"
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.SWITCH: {
                     custom_switch_key: {
                         "name": "Test custom switch",

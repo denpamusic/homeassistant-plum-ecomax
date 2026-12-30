@@ -25,6 +25,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_registry import RegistryEntry
 from pyplumio.const import ATTR_PASSWORD, DeviceState
 from pyplumio.devices.ecomax import ATTR_FUEL_BURNED
+from pyplumio.structures.regulator_data import ATTR_REGDATA
 from pyplumio.structures.sensor_data import (
     ATTR_BOILER_LOAD,
     ATTR_BOILER_POWER,
@@ -56,13 +57,7 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import (
-    ATTR_ENTITIES,
-    ATTR_REGDATA,
-    ATTR_VALUE,
-    DOMAIN,
-    ModuleType,
-)
+from custom_components.plum_ecomax.const import CONF_ENTITIES, DOMAIN, ModuleType
 from custom_components.plum_ecomax.sensor import (
     ATTR_BURNED_SINCE_LAST_UPDATE,
     ATTR_NUMERIC_STATE,
@@ -71,6 +66,7 @@ from custom_components.plum_ecomax.sensor import (
 from custom_components.plum_ecomax.services import (
     SERVICE_CALIBRATE_METER,
     SERVICE_RESET_METER,
+    EcomaxServiceArgument,
 )
 from tests.conftest import dispatch_value
 
@@ -104,7 +100,7 @@ async def fixture_calibrate_meter():
         await hass.services.async_call(
             DOMAIN,
             SERVICE_CALIBRATE_METER,
-            {ATTR_ENTITY_ID: entity_id, ATTR_VALUE: value},
+            {ATTR_ENTITY_ID: entity_id, EcomaxServiceArgument.VALUE: value},
             blocking=True,
         )
         return hass.states.get(entity_id)
@@ -1251,7 +1247,7 @@ async def test_custom_sensors(
     """Test custom sensors."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.SENSOR: {
                     "custom_sensor": {
                         "name": "Test custom sensor",
@@ -1310,7 +1306,7 @@ async def test_custom_sensors_update_interval(
     """Test custom sensors with update interval."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.SENSOR: {
                     "custom_sensor": {
                         "name": "Test custom sensor",
@@ -1357,7 +1353,7 @@ async def test_custom_regdata_sensors(
     """Test custom regdata sensors."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.SENSOR: {
                     "9001": {
                         "name": "Test custom regdata sensor",
@@ -1405,7 +1401,7 @@ async def test_custom_regdata_sensors_before_regdata_arrives(
     """Test custom regdata sensors register immediately before regdata arrives."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.SENSOR: {
                     "9001": {
                         "name": "Test custom regdata sensor",

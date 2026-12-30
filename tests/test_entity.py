@@ -11,24 +11,18 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_platform, entity_registry as er
 from homeassistant.helpers.entity import DeviceInfo
 from pyplumio.const import ATTR_CONNECTED
-from pyplumio.devices.ecomax import EcoMAX
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS, EcoMAX
 from pyplumio.devices.mixer import Mixer
 from pyplumio.devices.thermostat import Thermostat
 from pyplumio.filters import Filter
 from pyplumio.helpers.event_manager import EventCallback
+from pyplumio.structures.regulator_data import ATTR_REGDATA
 from pyplumio.structures.sensor_data import ATTR_HEATING_TEMP
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import (
-    ATTR_ENTITIES,
-    ATTR_MIXERS,
-    ATTR_REGDATA,
-    ATTR_THERMOSTATS,
-    DOMAIN,
-    ModuleType,
-)
+from custom_components.plum_ecomax.const import CONF_ENTITIES, DOMAIN, ModuleType
 from custom_components.plum_ecomax.entity import (
     MANUFACTURER,
     EcomaxEntity,
@@ -640,7 +634,7 @@ async def test_config_entry_unload_after_startup_callbacks_fire(
     ):
         await setup_config_entry(
             {
-                ATTR_ENTITIES: {
+                CONF_ENTITIES: {
                     Platform.SENSOR: {
                         "9001": {
                             "name": "Regdata 9001",
@@ -709,7 +703,7 @@ async def test_regdata_entity_availability_tracks_key_presence(
     ):
         await setup_config_entry(
             {
-                ATTR_ENTITIES: {
+                CONF_ENTITIES: {
                     Platform.SENSOR: {
                         "9001": {
                             "name": "Regdata 9001",

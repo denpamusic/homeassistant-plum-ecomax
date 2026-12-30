@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from pyplumio.connection import Connection
 from pyplumio.const import DeviceState, ProductType, UnitOfMeasurement
 from pyplumio.devices import LogicalDevice, PhysicalDevice
-from pyplumio.devices.ecomax import EcoMAX
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS, EcoMAX
 from pyplumio.devices.mixer import Mixer
 from pyplumio.devices.thermostat import Thermostat
 from pyplumio.parameters import ParameterValues
@@ -28,17 +28,14 @@ from pyplumio.parameters.mixer import (
 )
 from pyplumio.parameters.thermostat import ThermostatNumber, ThermostatNumberDescription
 from pyplumio.structures.ecomax_parameters import ATTR_ECOMAX_CONTROL
-from pyplumio.structures.product_info import ProductInfo
+from pyplumio.structures.product_info import ATTR_PRODUCT, ProductInfo
+from pyplumio.structures.regulator_data import ATTR_REGDATA
 from pyplumio.structures.sensor_data import ConnectedModules
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, load_fixture
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
 from custom_components.plum_ecomax.const import (
-    ATTR_MIXERS,
-    ATTR_PRODUCT,
-    ATTR_REGDATA,
-    ATTR_THERMOSTATS,
     CONF_BAUDRATE,
     CONF_CONNECTION_TYPE,
     CONF_DEVICE,

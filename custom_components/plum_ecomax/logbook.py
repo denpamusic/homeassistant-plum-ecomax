@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from enum import StrEnum, unique
 from typing import Final
 
 from homeassistant.components.logbook.const import (
@@ -13,7 +14,17 @@ from homeassistant.const import ATTR_NAME
 from homeassistant.core import Event, HomeAssistant, callback
 from pyplumio.const import AlertType
 
-from .const import ATTR_CODE, ATTR_FROM, ATTR_TO, DOMAIN, EVENT_PLUM_ECOMAX_ALERT
+from .const import DOMAIN, EVENT_PLUM_ECOMAX_ALERT
+
+
+@unique
+class EcomaxEventAttribute(StrEnum):
+    """Event attributes for alert events."""
+
+    CODE = "code"
+    FROM = "from"
+    TO = "to"
+
 
 DEFAULT_MESSAGE: Final = "encountered alert with code"
 
@@ -117,12 +128,12 @@ def async_describe_events(
     @callback
     def _async_describe_alert_event(event: Event) -> dict[str, str]:
         """Describe an ecoMAX alert logbook event."""
-        alert_code = event.data[ATTR_CODE]
-        start_time = event.data[ATTR_FROM]
+        alert_code = event.data[EcomaxEventAttribute.CODE]
+        start_time = event.data[EcomaxEventAttribute.FROM]
         time_string = f"from {start_time}"
 
         try:
-            end_time = event.data[ATTR_TO]
+            end_time = event.data[EcomaxEventAttribute.TO]
             time_string += f" to {end_time}"
         except KeyError:
             pass

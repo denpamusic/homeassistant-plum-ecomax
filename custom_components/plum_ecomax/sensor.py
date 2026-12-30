@@ -31,18 +31,13 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from pyplumio.const import DeviceState, ProductType
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS
 from pyplumio.filters import aggregate, deadband, on_change, throttle
 from pyplumio.structures.sensor_data import ConnectedModules
 
 from . import PlumEcomaxConfigEntry
 from .connection import EcomaxConnection
-from .const import (
-    ATTR_MIXERS,
-    ATTR_THERMOSTATS,
-    DEFAULT_TOLERANCE,
-    DeviceType,
-    ModuleType,
-)
+from .const import DEFAULT_TOLERANCE, DeviceType, ModuleType
 from .entity import (
     EcomaxEntity,
     EcomaxEntityDescription,

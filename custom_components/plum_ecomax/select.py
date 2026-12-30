@@ -12,10 +12,10 @@ from homeassistant.const import STATE_OFF
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pyplumio.const import ProductType
+from pyplumio.devices.ecomax import ATTR_MIXERS
 
 from . import PlumEcomaxConfigEntry
 from .connection import EcomaxConnection
-from .const import ATTR_MIXERS
 from .entity import (
     EcomaxEntity,
     EcomaxEntityDescription,

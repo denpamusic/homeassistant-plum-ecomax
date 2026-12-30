@@ -16,7 +16,7 @@ from pyplumio.protocol import Statistics
 import pytest
 
 from custom_components.plum_ecomax import DOMAIN
-from custom_components.plum_ecomax.const import ATTR_ENTITIES
+from custom_components.plum_ecomax.const import CONF_ENTITIES
 
 
 @pytest.fixture(autouse=True)
@@ -62,7 +62,7 @@ async def test_system_health(
     """Test Plum ecoMAX system health."""
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.BINARY_SENSOR: {
                     "custom_binary_sensor": {
                         "name": "Test custom binary sensor",

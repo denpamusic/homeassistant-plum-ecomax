@@ -23,7 +23,7 @@ from homeassistant.const import ATTR_ENTITY_ID, ATTR_FRIENDLY_NAME
 from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import entity_registry as er
 from pyplumio.const import ATTR_CONNECTED
-from pyplumio.devices.ecomax import EcoMAX
+from pyplumio.devices.ecomax import ATTR_THERMOSTATS, EcoMAX
 from pyplumio.devices.thermostat import Thermostat
 from pyplumio.parameters import ParameterValues
 from pyplumio.parameters.thermostat import ThermostatNumber, ThermostatNumberDescription
@@ -42,7 +42,6 @@ from custom_components.plum_ecomax.climate import (
     PRESET_SCHEDULE,
 )
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import ATTR_THERMOSTATS
 from tests.conftest import FLOAT_TOLERANCE
 
 

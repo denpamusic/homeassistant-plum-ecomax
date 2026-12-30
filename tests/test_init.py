@@ -31,8 +31,6 @@ from custom_components.plum_ecomax import (
 )
 from custom_components.plum_ecomax.connection import EcomaxConnection
 from custom_components.plum_ecomax.const import (
-    ATTR_FROM,
-    ATTR_TO,
     CONF_CAPABILITIES,
     CONF_HOST,
     CONF_PRODUCT_ID,
@@ -43,6 +41,7 @@ from custom_components.plum_ecomax.const import (
     DOMAIN,
     EVENT_PLUM_ECOMAX_ALERT,
 )
+from custom_components.plum_ecomax.logbook import EcomaxEventAttribute
 from tests.conftest import TITLE
 
 DATE_FROM: Final = "2012-12-12 00:00:00"
@@ -226,9 +225,9 @@ async def test_setup_events(
         {
             ATTR_NAME: connection.name,
             ATTR_DEVICE_ID: mock_device_entry.id,
-            ATTR_CODE: AlertType.POWER_LOSS,
-            ATTR_FROM: DATE_FROM,
-            ATTR_TO: DATE_TO,
+            EcomaxEventAttribute.CODE: AlertType.POWER_LOSS,
+            EcomaxEventAttribute.FROM: DATE_FROM,
+            EcomaxEventAttribute.TO: DATE_TO,
         },
     )
 

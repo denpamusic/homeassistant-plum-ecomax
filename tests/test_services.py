@@ -15,24 +15,14 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import (
-    ATTR_VALUE,
-    DOMAIN,
-    Preset,
-    ScheduleType,
-    Weekday,
-)
+from custom_components.plum_ecomax.const import DOMAIN, Preset, ScheduleType, Weekday
 from custom_components.plum_ecomax.services import (
-    ATTR_END,
-    ATTR_PRESET,
-    ATTR_START,
-    ATTR_TYPE,
-    ATTR_WEEKDAYS,
     SERVICE_GET_PARAMETER,
     SERVICE_GET_SCHEDULE,
     SERVICE_SET_PARAMETER,
     SERVICE_SET_SCHEDULE,
     DeviceId,
+    EcomaxServiceArgument,
     ProductId,
     async_extract_connection_from_device_entry,
     async_extract_device_from_service,
@@ -366,7 +356,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
                 ATTR_NAME: "heating_target_temp",
-                ATTR_VALUE: 0,
+                EcomaxServiceArgument.VALUE: 0,
             },
             blocking=True,
             return_response=True,
@@ -396,7 +386,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
                 ATTR_NAME: "heating_target_temp",
-                ATTR_VALUE: 5,
+                EcomaxServiceArgument.VALUE: 5,
             },
             blocking=True,
         )
@@ -412,7 +402,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[1].id,
                 ATTR_NAME: "mixer_target_temp",
-                ATTR_VALUE: 0,
+                EcomaxServiceArgument.VALUE: 0,
             },
             blocking=True,
         )
@@ -428,7 +418,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
                 ATTR_NAME: "heating_target_temp",
-                ATTR_VALUE: -5,
+                EcomaxServiceArgument.VALUE: -5,
             },
             blocking=True,
         )
@@ -449,7 +439,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
                 ATTR_NAME: "heating_target_temp",
-                ATTR_VALUE: 100,
+                EcomaxServiceArgument.VALUE: 100,
             },
             blocking=True,
         )
@@ -472,7 +462,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
                 ATTR_NAME: "not_a_parameter",
-                ATTR_VALUE: 0,
+                EcomaxServiceArgument.VALUE: 0,
             },
             blocking=True,
         )
@@ -491,7 +481,7 @@ async def test_set_parameter_service(
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
                 ATTR_NAME: "nonexistent",
-                ATTR_VALUE: 0,
+                EcomaxServiceArgument.VALUE: 0,
             },
             blocking=True,
         )
@@ -517,8 +507,8 @@ async def test_get_schedule_service(
         SERVICE_GET_SCHEDULE,
         {
             ATTR_DEVICE_ID: device_entries[0].id,
-            ATTR_TYPE: ScheduleType.HEATING,
-            ATTR_WEEKDAYS: [Weekday.MONDAY, Weekday.TUESDAY],
+            EcomaxServiceArgument.TYPE: ScheduleType.HEATING,
+            EcomaxServiceArgument.WEEKDAYS: [Weekday.MONDAY, Weekday.TUESDAY],
         },
         blocking=True,
         return_response=True,
@@ -554,8 +544,8 @@ async def test_get_schedule_service(
             SERVICE_GET_SCHEDULE,
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
-                ATTR_TYPE: ScheduleType.WATER_HEATER,
-                ATTR_WEEKDAYS: Weekday.MONDAY,
+                EcomaxServiceArgument.TYPE: ScheduleType.WATER_HEATER,
+                EcomaxServiceArgument.WEEKDAYS: Weekday.MONDAY,
             },
             blocking=True,
             return_response=True,
@@ -591,11 +581,11 @@ async def test_set_schedule_service(
             SERVICE_SET_SCHEDULE,
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
-                ATTR_TYPE: ScheduleType.HEATING,
-                ATTR_WEEKDAYS: [Weekday.MONDAY, Weekday.TUESDAY],
-                ATTR_PRESET: Preset.DAY,
-                ATTR_START: "00:00:00",
-                ATTR_END: "10:00:00",
+                EcomaxServiceArgument.TYPE: ScheduleType.HEATING,
+                EcomaxServiceArgument.WEEKDAYS: [Weekday.MONDAY, Weekday.TUESDAY],
+                EcomaxServiceArgument.PRESET: Preset.DAY,
+                EcomaxServiceArgument.START: "00:00:00",
+                EcomaxServiceArgument.END: "10:00:00",
             },
             blocking=True,
         )
@@ -616,11 +606,11 @@ async def test_set_schedule_service(
             SERVICE_SET_SCHEDULE,
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
-                ATTR_TYPE: ScheduleType.HEATING,
-                ATTR_WEEKDAYS: Weekday.MONDAY,
-                ATTR_PRESET: Preset.DAY,
-                ATTR_START: "00:00:00",
-                ATTR_END: "10:00:00",
+                EcomaxServiceArgument.TYPE: ScheduleType.HEATING,
+                EcomaxServiceArgument.WEEKDAYS: Weekday.MONDAY,
+                EcomaxServiceArgument.PRESET: Preset.DAY,
+                EcomaxServiceArgument.START: "00:00:00",
+                EcomaxServiceArgument.END: "10:00:00",
             },
             blocking=True,
         )
@@ -642,11 +632,11 @@ async def test_set_schedule_service(
             SERVICE_SET_SCHEDULE,
             {
                 ATTR_DEVICE_ID: device_entries[0].id,
-                ATTR_TYPE: ScheduleType.WATER_HEATER,
-                ATTR_WEEKDAYS: Weekday.MONDAY,
-                ATTR_PRESET: Preset.DAY,
-                ATTR_START: "00:00:00",
-                ATTR_END: "10:00:00",
+                EcomaxServiceArgument.TYPE: ScheduleType.WATER_HEATER,
+                EcomaxServiceArgument.WEEKDAYS: Weekday.MONDAY,
+                EcomaxServiceArgument.PRESET: Preset.DAY,
+                EcomaxServiceArgument.START: "00:00:00",
+                EcomaxServiceArgument.END: "10:00:00",
             },
             blocking=True,
         )

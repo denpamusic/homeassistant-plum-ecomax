@@ -9,11 +9,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from pyplumio.connection import SerialConnection
-from pyplumio.devices.ecomax import EcoMAX
+from pyplumio.const import ATTR_SENSORS
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS, EcoMAX
 import pytest
 
 from custom_components.plum_ecomax.connection import (
-    ATTR_SENSORS,
+    ATTR_WATER_HEATER,
     WAIT_FOR_DEVICE_SECONDS,
     WAIT_FOR_SENSORS_SECONDS,
     EcomaxConnection,
@@ -22,9 +23,6 @@ from custom_components.plum_ecomax.connection import (
     async_resolve_host_name,
 )
 from custom_components.plum_ecomax.const import (
-    ATTR_MIXERS,
-    ATTR_THERMOSTATS,
-    ATTR_WATER_HEATER,
     CONF_DEVICE,
     CONF_HOST,
     CONF_MODEL,
