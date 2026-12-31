@@ -18,20 +18,19 @@ from homeassistant.helpers.entity import DeviceInfo, Entity, EntityDescription
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from pyplumio.const import ATTR_CONNECTED, ProductType
 from pyplumio.devices import Device
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS
 from pyplumio.devices.mixer import Mixer
 from pyplumio.devices.thermostat import Thermostat
 from pyplumio.filters import Filter, on_change, throttle
 from pyplumio.helpers.event_manager import EventCallback, UnsubscribeCallback
+from pyplumio.structures.regulator_data import ATTR_REGDATA
 from pyplumio.structures.sensor_data import ConnectedModules
 
 from custom_components.plum_ecomax import PlumEcomaxConfigEntry
 
 from .connection import EcomaxConnection
 from .const import (
-    ATTR_ENTITIES,
-    ATTR_MIXERS,
-    ATTR_REGDATA,
-    ATTR_THERMOSTATS,
+    CONF_ENTITIES,
     CONF_SOURCE_DEVICE,
     CONF_STEP,
     CONF_UPDATE_INTERVAL,
@@ -141,7 +140,7 @@ def async_get_custom_entities[DescriptorT: EcomaxEntityDescription](
     description_factory: Callable[..., DescriptorT],
 ) -> Generator[tuple[DescriptorT, int] | DescriptorT]:
     """Return a list of custom entities."""
-    entities: dict[str, Any] = config_entry.options.get(ATTR_ENTITIES, {})
+    entities: dict[str, Any] = config_entry.options.get(CONF_ENTITIES, {})
     target_platform = str(platform)
     if not entities or target_platform not in entities:
         return

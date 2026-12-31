@@ -16,8 +16,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 import pyplumio
 from pyplumio.connection import Connection
-from pyplumio.const import ProductType
+from pyplumio.const import ATTR_SENSORS, ProductType
 from pyplumio.devices import PhysicalDevice
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS
 from pyplumio.structures.sensor_data import (
     ATTR_MIXERS_CONNECTED,
     ATTR_THERMOSTATS_CONNECTED,
@@ -25,9 +26,6 @@ from pyplumio.structures.sensor_data import (
 )
 
 from .const import (
-    ATTR_MIXERS,
-    ATTR_THERMOSTATS,
-    ATTR_WATER_HEATER,
     CONF_BAUDRATE,
     CONF_CONNECTION_TYPE,
     CONF_DEVICE,
@@ -47,7 +45,7 @@ from .const import (
     DeviceType,
 )
 
-ATTR_SENSORS: Final = "sensors"
+ATTR_WATER_HEATER: Final = "water_heater"
 
 DEFAULT_TIMEOUT: Final = 15
 

@@ -7,12 +7,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from homeassistant.components.network.const import IPV4_BROADCAST_ADDR
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
-from homeassistant.const import (
-    ATTR_CODE,
-    ATTR_DEVICE_ID,
-    ATTR_NAME,
-    EVENT_HOMEASSISTANT_STOP,
-)
+from homeassistant.const import ATTR_DEVICE_ID, ATTR_NAME, EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import Event, HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.util import dt as dt_util
@@ -31,8 +26,6 @@ from custom_components.plum_ecomax import (
 )
 from custom_components.plum_ecomax.connection import EcomaxConnection
 from custom_components.plum_ecomax.const import (
-    ATTR_FROM,
-    ATTR_TO,
     CONF_CAPABILITIES,
     CONF_HOST,
     CONF_PRODUCT_ID,
@@ -42,6 +35,7 @@ from custom_components.plum_ecomax.const import (
     CONNECTION_TYPE_TCP,
     DOMAIN,
     EVENT_PLUM_ECOMAX_ALERT,
+    EcomaxEventAttribute,
 )
 from tests.conftest import TITLE
 
@@ -226,9 +220,9 @@ async def test_setup_events(
         {
             ATTR_NAME: connection.name,
             ATTR_DEVICE_ID: mock_device_entry.id,
-            ATTR_CODE: AlertType.POWER_LOSS,
-            ATTR_FROM: DATE_FROM,
-            ATTR_TO: DATE_TO,
+            EcomaxEventAttribute.CODE: AlertType.POWER_LOSS,
+            EcomaxEventAttribute.FROM: DATE_FROM,
+            EcomaxEventAttribute.TO: DATE_TO,
         },
     )
 
@@ -271,7 +265,7 @@ async def test_setup_events_unsubscribes_on_unload(
     await connection.device.dispatch(ATTR_ALERTS, [initial_alert, alert])
     await hass.async_block_till_done()
     assert len(received_events) == 1
-    assert received_events[0].data[ATTR_CODE] == AlertType.POWER_LOSS
+    assert received_events[0].data[EcomaxEventAttribute.CODE] == AlertType.POWER_LOSS
 
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     await hass.async_block_till_done()

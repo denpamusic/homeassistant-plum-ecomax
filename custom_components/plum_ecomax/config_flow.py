@@ -58,10 +58,12 @@ import probatio
 from pyplumio.connection import Connection
 from pyplumio.const import ProductType
 from pyplumio.devices import LogicalDevice, PhysicalDevice
+from pyplumio.devices.ecomax import ATTR_MIXERS, ATTR_THERMOSTATS
 from pyplumio.exceptions import ConnectionFailedError
 from pyplumio.parameters import Number, Numeric, State, Switch, UnitOfMeasurement
-from pyplumio.structures.product_info import ProductInfo
-from pyplumio.structures.sensor_data import ConnectedModules
+from pyplumio.structures.product_info import ATTR_PRODUCT, ProductInfo
+from pyplumio.structures.regulator_data import ATTR_REGDATA
+from pyplumio.structures.sensor_data import ATTR_MODULES, ConnectedModules
 
 from .connection import (
     DEFAULT_TIMEOUT,
@@ -70,16 +72,11 @@ from .connection import (
     async_get_sub_devices,
 )
 from .const import (
-    ATTR_ENTITIES,
-    ATTR_MIXERS,
-    ATTR_MODULES,
-    ATTR_PRODUCT,
-    ATTR_REGDATA,
-    ATTR_THERMOSTATS,
     BAUDRATES,
     CONF_BAUDRATE,
     CONF_CONNECTION_TYPE,
     CONF_DEVICE,
+    CONF_ENTITIES,
     CONF_HOST,
     CONF_KEY,
     CONF_MODEL,
@@ -666,7 +663,7 @@ class OptionsFlowHandler(OptionsFlowWithReload):
             EcomaxConnection, self.config_entry.runtime_data.connection
         )
         self.options = deepcopy(dict(self.config_entry.options))
-        self.entities = cast(dict[str, Any], self.options.setdefault(ATTR_ENTITIES, {}))
+        self.entities = cast(dict[str, Any], self.options.setdefault(CONF_ENTITIES, {}))
         return self.async_show_menu(
             step_id="init",
             menu_options=[

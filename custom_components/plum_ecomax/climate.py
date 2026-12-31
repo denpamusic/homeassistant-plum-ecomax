@@ -21,6 +21,7 @@ from homeassistant.components.climate import (
 from homeassistant.const import PRECISION_TENTHS, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from pyplumio.devices.ecomax import ATTR_THERMOSTATS
 from pyplumio.filters import deadband, on_change, throttle
 from pyplumio.helpers.event_manager import EventCallback
 from pyplumio.parameters.thermostat import ThermostatNumber
@@ -28,12 +29,14 @@ from pyplumio.structures.thermostat_parameters import ATTR_THERMOSTAT_PARAMETERS
 
 from . import PlumEcomaxConfigEntry
 from .connection import EcomaxConnection
-from .const import ATTR_MODE, ATTR_THERMOSTATS, DEFAULT_TOLERANCE
+from .const import DEFAULT_TOLERANCE
 from .entity import (
     EcomaxEntityDescription,
     ThermostatEntity,
     async_register_sub_device_entities,
 )
+
+ATTR_MODE: Final = "mode"
 
 UPDATE_INTERVAL: Final = 10
 

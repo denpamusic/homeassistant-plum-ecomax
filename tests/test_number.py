@@ -28,7 +28,7 @@ from pyplumio.parameters.ecomax import EcomaxNumber, EcomaxNumberDescription
 import pytest
 
 from custom_components.plum_ecomax.connection import EcomaxConnection
-from custom_components.plum_ecomax.const import ATTR_ENTITIES
+from custom_components.plum_ecomax.const import CONF_ENTITIES
 from tests.conftest import FLOAT_TOLERANCE, dispatch_value
 
 
@@ -997,7 +997,7 @@ async def test_custom_numbers(
     custom_number_key = "custom_number"
     await setup_config_entry(
         {
-            ATTR_ENTITIES: {
+            CONF_ENTITIES: {
                 Platform.NUMBER: {
                     custom_number_key: {
                         "name": "Test custom number",

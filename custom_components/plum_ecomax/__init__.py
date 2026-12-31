@@ -23,6 +23,8 @@ from homeassistant.helpers.typing import ConfigType
 from pyplumio import AsyncProtocol
 from pyplumio.filters import custom, delta
 from pyplumio.structures.alerts import ATTR_ALERTS, Alert
+from pyplumio.structures.product_info import ATTR_PRODUCT
+from pyplumio.structures.sensor_data import ATTR_MODULES
 
 from .connection import (
     DEFAULT_TIMEOUT,
@@ -32,11 +34,6 @@ from .connection import (
     async_resolve_host_name,
 )
 from .const import (
-    ATTR_CODE,
-    ATTR_FROM,
-    ATTR_MODULES,
-    ATTR_PRODUCT,
-    ATTR_TO,
     CONF_CAPABILITIES,
     CONF_CONNECTION_TYPE,
     CONF_HOST,
@@ -50,6 +47,7 @@ from .const import (
     EVENT_PLUM_ECOMAX_ALERT,
     MANUFACTURER,
     DeviceType,
+    EcomaxEventAttribute,
     ModuleType,
 )
 from .services import async_setup_services
@@ -172,11 +170,13 @@ def async_setup_events(hass: HomeAssistant, connection: EcomaxConnection) -> boo
             event_data = {
                 ATTR_NAME: connection.name,
                 ATTR_DEVICE_ID: device.id,
-                ATTR_CODE: alert.code,
-                ATTR_FROM: alert.from_dt.strftime(DATE_STR_FORMAT),
+                EcomaxEventAttribute.CODE: alert.code,
+                EcomaxEventAttribute.FROM: alert.from_dt.strftime(DATE_STR_FORMAT),
             }
             if alert.to_dt is not None:
-                event_data[ATTR_TO] = alert.to_dt.strftime(DATE_STR_FORMAT)
+                event_data[EcomaxEventAttribute.TO] = alert.to_dt.strftime(
+                    DATE_STR_FORMAT
+                )
 
             hass.bus.async_fire(EVENT_PLUM_ECOMAX_ALERT, event_data)
 

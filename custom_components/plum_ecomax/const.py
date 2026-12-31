@@ -6,22 +6,6 @@ from typing import Final
 DOMAIN = "plum_ecomax"
 MANUFACTURER: Final = "Plum Sp. z o.o."
 
-# Generic attributes.
-ATTR_CODE: Final = "code"
-ATTR_ENTITIES: Final = "entities"
-ATTR_FROM: Final = "from"
-ATTR_MIXERS: Final = "mixers"
-ATTR_MODE: Final = "mode"
-ATTR_MODULES: Final = "modules"
-ATTR_PASSWORD: Final = "password"
-ATTR_PRODUCT: Final = "product"
-ATTR_REGDATA: Final = "regdata"
-ATTR_THERMOSTATS: Final = "thermostats"
-ATTR_TO: Final = "to"
-ATTR_VALUE: Final = "value"
-ATTR_WATER_HEATER: Final = "water_heater"
-ATTR_WEEKDAYS: Final = "weekdays"
-
 # Baudrates.
 BAUDRATES: Final[tuple[int, ...]] = (
     9600,
@@ -37,6 +21,7 @@ CONF_BAUDRATE: Final = "baudrate"
 CONF_CAPABILITIES: Final = "capabilities"
 CONF_CONNECTION_TYPE: Final = "connection_type"
 CONF_DEVICE: Final = "device"
+CONF_ENTITIES: Final = "entities"
 CONF_HOST: Final = "host"
 CONF_KEY: Final = "key"
 CONF_MODEL: Final = "model"
@@ -62,6 +47,15 @@ DEFAULT_TOLERANCE: Final = 0.1
 
 # Events.
 EVENT_PLUM_ECOMAX_ALERT: Final = "plum_ecomax_alert"
+
+
+@unique
+class EcomaxEventAttribute(StrEnum):
+    """Event attributes for alert events."""
+
+    CODE = "code"
+    FROM = "from"
+    TO = "to"
 
 
 # Enums.

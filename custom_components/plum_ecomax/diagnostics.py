@@ -9,10 +9,11 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from pyplumio import __version__ as pyplumio_version
+from pyplumio.const import ATTR_PASSWORD
 from pyplumio.helpers.event_manager import EventManager
 
 from .connection import EcomaxConnection
-from .const import ATTR_PASSWORD, CONF_HOST, CONF_UID
+from .const import CONF_HOST, CONF_UID
 
 
 @callback

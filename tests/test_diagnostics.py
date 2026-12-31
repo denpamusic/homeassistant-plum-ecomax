@@ -7,15 +7,14 @@ from homeassistant.components.diagnostics import REDACTED
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from pyplumio import __version__
-from pyplumio.devices.ecomax import EcoMAX
+from pyplumio.const import ATTR_PASSWORD
+from pyplumio.devices.ecomax import ATTR_MIXERS, EcoMAX
+from pyplumio.structures.product_info import ATTR_PRODUCT
 import pytest
 
 from custom_components.plum_ecomax import PlumEcomaxData
 from custom_components.plum_ecomax.connection import EcomaxConnection
 from custom_components.plum_ecomax.const import (
-    ATTR_MIXERS,
-    ATTR_PASSWORD,
-    ATTR_PRODUCT,
     CONF_CONNECTION_TYPE,
     CONF_HOST,
     CONF_MODEL,
