@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from enum import StrEnum, unique
 from typing import Final
 
 from homeassistant.components.logbook.const import (
@@ -14,17 +13,7 @@ from homeassistant.const import ATTR_NAME
 from homeassistant.core import Event, HomeAssistant, callback
 from pyplumio.const import AlertType
 
-from .const import DOMAIN, EVENT_PLUM_ECOMAX_ALERT
-
-
-@unique
-class EcomaxEventAttribute(StrEnum):
-    """Event attributes for alert events."""
-
-    CODE = "code"
-    FROM = "from"
-    TO = "to"
-
+from .const import DOMAIN, EVENT_PLUM_ECOMAX_ALERT, EcomaxEventAttribute
 
 DEFAULT_MESSAGE: Final = "encountered alert with code"
 

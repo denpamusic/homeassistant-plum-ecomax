@@ -47,9 +47,9 @@ from .const import (
     EVENT_PLUM_ECOMAX_ALERT,
     MANUFACTURER,
     DeviceType,
+    EcomaxEventAttribute,
     ModuleType,
 )
-from .logbook import EcomaxEventAttribute
 from .services import async_setup_services
 
 PLATFORMS: list[Platform] = [

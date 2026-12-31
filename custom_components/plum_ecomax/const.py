@@ -49,6 +49,15 @@ DEFAULT_TOLERANCE: Final = 0.1
 EVENT_PLUM_ECOMAX_ALERT: Final = "plum_ecomax_alert"
 
 
+@unique
+class EcomaxEventAttribute(StrEnum):
+    """Event attributes for alert events."""
+
+    CODE = "code"
+    FROM = "from"
+    TO = "to"
+
+
 # Enums.
 @unique
 class Weekday(StrEnum):

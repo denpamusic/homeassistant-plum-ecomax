@@ -11,11 +11,12 @@ from homeassistant.const import ATTR_NAME
 from homeassistant.core import Event, HomeAssistant
 from pyplumio.const import AlertType
 
-from custom_components.plum_ecomax.const import DOMAIN, EVENT_PLUM_ECOMAX_ALERT
-from custom_components.plum_ecomax.logbook import (
+from custom_components.plum_ecomax.const import (
+    DOMAIN,
+    EVENT_PLUM_ECOMAX_ALERT,
     EcomaxEventAttribute,
-    async_describe_events,
 )
+from custom_components.plum_ecomax.logbook import async_describe_events
 
 DATE_FROM: Final = "2012-12-12 00:00:00"
 DATE_TO: Final = "2012-12-12 01:00:00"
